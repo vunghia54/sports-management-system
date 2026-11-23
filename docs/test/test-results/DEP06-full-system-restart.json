@@ -1,0 +1,40 @@
+﻿{
+    "testCase":  "DEP06",
+    "timestamp":  "2026-11-23T10:53:17+07:00",
+    "action":  "docker compose down \u0026\u0026 docker compose up -d (Volume postgres_data preserved)",
+    "tournamentAfterFullReboot":  {
+                                      "id":  1,
+                                      "name":  "Giai Bong Da Sinh Vien TH8 (6162)",
+                                      "description":  "Giai dau kiem thu trien khai Docker Compose TH8 \u0026 KT2",
+                                      "startDate":  "2026-11-25",
+                                      "endDate":  "2026-12-30",
+                                      "location":  "SVD My Dinh - Ha Noi",
+                                      "registrationStartDate":  "2026-11-01",
+                                      "registrationEndDate":  "2026-11-25",
+                                      "status":  "ONGOING",
+                                      "organizerUsername":  "organizer1"
+                                  },
+    "matchAfterFullReboot":  {
+                                 "id":  1,
+                                 "tournamentId":  1,
+                                 "round":  "Vong 1 - Bang A",
+                                 "matchTime":  "2026-11-25T19:00:00",
+                                 "location":  "SVD My Dinh",
+                                 "participant1":  "CLB Ha Noi TH8 (6162)",
+                                 "participant2":  "CLB Viettel TH8 (6162)",
+                                 "status":  "SCHEDULED",
+                                 "competitionId":  1,
+                                 "groupName":  null,
+                                 "ownerUsername":  "organizer1",
+                                 "participant1Id":  1,
+                                 "participant2Id":  2,
+                                 "penaltyScore1":  null,
+                                 "penaltyScore2":  null,
+                                 "referee":  null,
+                                 "refereeUsername":  "referee1",
+                                 "scoreParticipant1":  null,
+                                 "scoreParticipant2":  null
+                             },
+    "dataPreserved100Percent":  true,
+    "result":  "PASS"
+}

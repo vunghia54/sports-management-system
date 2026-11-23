@@ -1,5 +1,7 @@
 FROM eclipse-temurin:17-jre-alpine
 WORKDIR /app
-COPY match-service/target/*.jar app.jar
+RUN addgroup -S spring && adduser -S spring -G spring && mkdir -p /app/logs && chown -R spring:spring /app
+COPY --chown=spring:spring match-service/target/*.jar app.jar
+USER spring:spring
 EXPOSE 8082
 ENTRYPOINT ["java", "-jar", "app.jar"]

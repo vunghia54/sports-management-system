@@ -1,0 +1,27 @@
+﻿                                                List of databases
+      Name       | Owner  | Encoding |  Collate   |   Ctype    | ICU Locale | Locale Provider | Access privileges 
+-----------------+--------+----------+------------+------------+------------+-----------------+-------------------
+ athlete_db      | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =Tc/sports       +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+ auth_db         | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =Tc/sports       +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+ match_db        | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =Tc/sports       +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+ notification_db | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =Tc/sports       +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+ postgres        | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | 
+ ranking_db      | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =Tc/sports       +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+ result_db       | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =Tc/sports       +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+ team_db         | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =Tc/sports       +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+ template0       | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =c/sports        +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+ template1       | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =c/sports        +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+ tournament_db   | sports | UTF8     | en_US.utf8 | en_US.utf8 |            | libc            | =Tc/sports       +
+                 |        |          |            |            |            |                 | sports=CTc/sports
+(11 rows)
+
+

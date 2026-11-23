@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   # =====================================================
   # 0. INFRASTRUCTURE: POSTGRESQL & RABBITMQ
@@ -7,8 +5,9 @@ services:
   postgres-db:
     image: postgres:15-alpine
     container_name: sports-postgres
+    restart: unless-stopped
     environment:
-      POSTGRES_USER: sports
+      POSTGRES_USER: ${DB_USERNAME:-sports}
       POSTGRES_PASSWORD: ${DB_PASSWORD:-sports123}
       POSTGRES_DB: postgres
     ports:
@@ -19,7 +18,7 @@ services:
     networks:
       - sports-net
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U sports -d tournament_db"]
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USERNAME:-sports} -d tournament_db"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -27,84 +26,117 @@ services:
   rabbitmq:
     image: rabbitmq:3-management-alpine
     container_name: sports-rabbitmq
+    restart: unless-stopped
     ports:
       - "5672:5672"
       - "15672:15672"
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
 
   # =====================================================
-  # 1. SERVICE REGISTRY (EUREKA SERVER - PORT 8761) - TH7
+  # 1. SERVICE REGISTRY (EUREKA SERVER - PORT 8761) - TH7 & TH8
   # =====================================================
   service-registry:
     build:
       context: .
       dockerfile: service-registry/Dockerfile
     container_name: sports-service-registry
+    restart: unless-stopped
     ports:
       - "8761:8761"
+    environment:
+      EUREKA_INSTANCE_HOSTNAME: service-registry
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8761/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
 
   # =====================================================
-  # 2. API GATEWAY (PORT 8080) - TH6 & TH7
+  # 2. API GATEWAY (PORT 8080) - TH6 -> TH8
   # =====================================================
   api-gateway:
     build:
       context: .
       dockerfile: api-gateway/Dockerfile
     container_name: sports-api-gateway
+    restart: unless-stopped
     ports:
       - "8080:8080"
     environment:
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
       CORS_ALLOWED_ORIGINS: ${CORS_ALLOWED_ORIGINS:-http://localhost:8080}
+      APP_DEMO_ENABLED: ${APP_DEMO_ENABLED:-false}
     depends_on:
-      - service-registry
+      service-registry:
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8080/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
   # =====================================================
-  # 3. AUTH SERVICE (PORT 8083) - TH1 -> TH7
+  # 3. AUTH SERVICE (PORT 8083) - TH1 -> TH8
   # =====================================================
   auth-service:
     build:
       context: .
       dockerfile: auth-service/Dockerfile
     container_name: sports-auth-service
+    restart: unless-stopped
     ports:
       - "8083:8083"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/auth_db
       SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
-      SPRING_DATASOURCE_USERNAME: sports
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-sports}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-sports123}
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
+      APP_DEMO_SEED_USERS: ${APP_DEMO_SEED_USERS:-true}
     depends_on:
       postgres-db:
         condition: service_healthy
       service-registry:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8083/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
   # =====================================================
-  # 4A. TOURNAMENT SERVICE - INSTANCE 1 (PORT 8081) - TH1 -> TH7
+  # 4A. TOURNAMENT SERVICE - INSTANCE 1 (PORT 8081) - TH1 -> TH8
   # =====================================================
   tournament-service:
     build:
       context: .
       dockerfile: tournament-service/Dockerfile
     container_name: sports-tournament-service-1
+    restart: unless-stopped
     ports:
       - "8081:8081"
     environment:
       SERVER_PORT: 8081
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/tournament_db
       SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
-      SPRING_DATASOURCE_USERNAME: sports
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-sports}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-sports123}
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
@@ -112,25 +144,32 @@ services:
       postgres-db:
         condition: service_healthy
       service-registry:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8081/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
   # =====================================================
-  # 4B. TOURNAMENT SERVICE - INSTANCE 2 (PORT 8091) - TH7 LOAD BALANCING
+  # 4B. TOURNAMENT SERVICE - INSTANCE 2 (PORT 8091) - TH7 & TH8 LOAD BALANCING
   # =====================================================
   tournament-service-2:
     build:
       context: .
       dockerfile: tournament-service/Dockerfile
     container_name: sports-tournament-service-2
+    restart: unless-stopped
     ports:
       - "8091:8091"
     environment:
       SERVER_PORT: 8091
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/tournament_db
       SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
-      SPRING_DATASOURCE_USERNAME: sports
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-sports}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-sports123}
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
@@ -138,24 +177,31 @@ services:
       postgres-db:
         condition: service_healthy
       service-registry:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8091/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
   # =====================================================
-  # 5. TEAM SERVICE (PORT 8085) - TH1 -> TH7
+  # 5. TEAM SERVICE (PORT 8085) - TH1 -> TH8
   # =====================================================
   team-service:
     build:
       context: .
       dockerfile: team-service/Dockerfile
     container_name: sports-team-service
+    restart: unless-stopped
     ports:
       - "8085:8085"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/team_db
       SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
-      SPRING_DATASOURCE_USERNAME: sports
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-sports}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-sports123}
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
@@ -163,24 +209,31 @@ services:
       postgres-db:
         condition: service_healthy
       service-registry:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8085/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
   # =====================================================
-  # 6. ATHLETE SERVICE (PORT 8086) - TH1 -> TH7
+  # 6. ATHLETE SERVICE (PORT 8086) - TH1 -> TH8
   # =====================================================
   athlete-service:
     build:
       context: .
       dockerfile: athlete-service/Dockerfile
     container_name: sports-athlete-service
+    restart: unless-stopped
     ports:
       - "8086:8086"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/athlete_db
       SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
-      SPRING_DATASOURCE_USERNAME: sports
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-sports}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-sports123}
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
@@ -188,116 +241,167 @@ services:
       postgres-db:
         condition: service_healthy
       service-registry:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8086/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
   # =====================================================
-  # 7. MATCH SERVICE (PORT 8082) - TH1 -> TH7
+  # 7. MATCH SERVICE (PORT 8082) - TH1 -> TH8
   # =====================================================
   match-service:
     build:
       context: .
       dockerfile: match-service/Dockerfile
     container_name: sports-match-service
+    restart: unless-stopped
     ports:
       - "8082:8082"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/match_db
       SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
-      SPRING_DATASOURCE_USERNAME: sports
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-sports}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-sports123}
       SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      SPRING_RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:-guest}
+      SPRING_RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-guest}
+      MANAGEMENT_HEALTH_RABBIT_ENABLED: "true"
       SERVICES_TOURNAMENT_URL: http://tournament-service
+      SERVICES_TEAM_URL: http://team-service
+      SERVICES_ATHLETE_URL: http://athlete-service
+      SERVICES_RESULT_URL: http://result-service
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
     depends_on:
       postgres-db:
         condition: service_healthy
       rabbitmq:
-        condition: service_started
+        condition: service_healthy
       service-registry:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8082/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
   # =====================================================
-  # 8. RESULT SERVICE (PORT 8087) - TH1 -> TH7
+  # 8. RESULT SERVICE (PORT 8087) - TH1 -> TH8
   # =====================================================
   result-service:
     build:
       context: .
       dockerfile: result-service/Dockerfile
     container_name: sports-result-service
+    restart: unless-stopped
     ports:
       - "8087:8087"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/result_db
       SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
-      SPRING_DATASOURCE_USERNAME: sports
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-sports}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-sports123}
+      SERVICES_MATCH_URL: http://match-service
+      SERVICES_RANKING_URL: http://ranking-service
+      SERVICES_TOURNAMENT_URL: http://tournament-service
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
     depends_on:
       postgres-db:
         condition: service_healthy
       service-registry:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8087/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
   # =====================================================
-  # 9. RANKING SERVICE (PORT 8088) - TH1 -> TH7
+  # 9. RANKING SERVICE (PORT 8088) - TH1 -> TH8
   # =====================================================
   ranking-service:
     build:
       context: .
       dockerfile: ranking-service/Dockerfile
     container_name: sports-ranking-service
+    restart: unless-stopped
     ports:
       - "8088:8088"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/ranking_db
       SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
-      SPRING_DATASOURCE_USERNAME: sports
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-sports}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-sports123}
+      SERVICES_TOURNAMENT_URL: http://tournament-service
+      SERVICES_MATCH_URL: http://match-service
+      SERVICES_RESULT_URL: http://result-service
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
     depends_on:
       postgres-db:
         condition: service_healthy
       service-registry:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8088/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
   # =====================================================
-  # 10. NOTIFICATION SERVICE (PORT 8084) - TH1 -> TH7
+  # 10. NOTIFICATION SERVICE (PORT 8084) - TH1 -> TH8
   # =====================================================
   notification-service:
     build:
       context: .
       dockerfile: notification-service/Dockerfile
     container_name: sports-notification-service
+    restart: unless-stopped
     ports:
       - "8084:8084"
     environment:
       SPRING_DATASOURCE_URL: jdbc:postgresql://postgres-db:5432/notification_db
       SPRING_DATASOURCE_DRIVER: org.postgresql.Driver
-      SPRING_DATASOURCE_USERNAME: sports
+      SPRING_DATASOURCE_USERNAME: ${DB_USERNAME:-sports}
       SPRING_DATASOURCE_PASSWORD: ${DB_PASSWORD:-sports123}
       SPRING_RABBITMQ_HOST: rabbitmq
+      SPRING_RABBITMQ_PORT: 5672
+      RABBITMQ_USERNAME: ${RABBITMQ_USERNAME:-guest}
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD:-guest}
+      MANAGEMENT_HEALTH_RABBIT_ENABLED: "true"
       EUREKA_SERVER_URL: http://service-registry:8761/eureka/
       JWT_SECRET: ${JWT_SECRET:?Set JWT_SECRET (>=32 chars) in environment or .env}
     depends_on:
       postgres-db:
         condition: service_healthy
       rabbitmq:
-        condition: service_started
+        condition: service_healthy
       service-registry:
-        condition: service_started
+        condition: service_healthy
     networks:
       - sports-net
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://localhost:8084/actuator/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 25s
 
 networks:
   sports-net:

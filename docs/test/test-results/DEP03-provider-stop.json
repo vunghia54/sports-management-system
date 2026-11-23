@@ -1,0 +1,28 @@
+﻿{
+    "testCase":  "DEP03",
+    "timestamp":  "2026-11-23T10:50:30+07:00",
+    "partialStopFailover":  {
+                                "stoppedContainer":  "sports-tournament-service-1 (:8081)",
+                                "activeInstance":  "tournament-service:8091",
+                                "createdMatchId":  2,
+                                "httpStatus":  201,
+                                "result":  "PASS"
+                            },
+    "fullProviderStop":  {
+                             "stoppedContainers":  [
+                                                       "sports-tournament-service-1 (:8081)",
+                                                       "sports-tournament-service-2 (:8091)"
+                                                   ],
+                             "consumerEndpoint":  "POST http://localhost:8082/api/v1/matches",
+                             "httpStatus":  503,
+                             "responseBody":  {
+                                                  "status":  503,
+                                                  "message":  "Tournament Service (TOURNAMENT-SERVICE) is unavailable when verifying Tournament ID: 1",
+                                                  "errors":  null
+                                              },
+                             "matchesBeforeAttempt":  1,
+                             "matchesAfterAttempt":  1,
+                             "noCorruptedMatchSaved":  true,
+                             "result":  "PASS"
+                         }
+}

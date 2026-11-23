@@ -1,0 +1,116 @@
+﻿{
+    "testCase":  "DEP02",
+    "timestamp":  "2026-11-23T10:50:06+07:00",
+    "results":  [
+                    {
+                        "serviceName":  "service-registry",
+                        "container":  "sports-service-registry",
+                        "endpoint":  "http://localhost:8761/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "api-gateway",
+                        "container":  "sports-api-gateway",
+                        "endpoint":  "http://localhost:8080/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "tournament-service (1)",
+                        "container":  "sports-tournament-service-1",
+                        "endpoint":  "http://localhost:8081/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "tournament-service (2)",
+                        "container":  "sports-tournament-service-2",
+                        "endpoint":  "http://localhost:8091/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "match-service",
+                        "container":  "sports-match-service",
+                        "endpoint":  "http://localhost:8082/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "auth-service",
+                        "container":  "sports-auth-service",
+                        "endpoint":  "http://localhost:8083/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "notification-service",
+                        "container":  "sports-notification-service",
+                        "endpoint":  "http://localhost:8084/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "team-service",
+                        "container":  "sports-team-service",
+                        "endpoint":  "http://localhost:8085/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "athlete-service",
+                        "container":  "sports-athlete-service",
+                        "endpoint":  "http://localhost:8086/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "result-service",
+                        "container":  "sports-result-service",
+                        "endpoint":  "http://localhost:8087/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    },
+                    {
+                        "serviceName":  "ranking-service",
+                        "container":  "sports-ranking-service",
+                        "endpoint":  "http://localhost:8088/actuator/health",
+                        "httpStatus":  200,
+                        "responseBody":  "{\"groups\":[\"liveness\",\"readiness\"],\"status\":\"UP\"}",
+                        "status":  "UP",
+                        "checkedAt":  "2026-11-23T10:50:06+07:00",
+                        "result":  "PASS"
+                    }
+                ]
+}

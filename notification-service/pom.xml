@@ -102,6 +102,12 @@
             <version>${springdoc.version}</version>
         </dependency>
 
+        <!-- Spring Boot Actuator (TH8 Health Check) -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+
         <!-- Test -->
         <dependency>
             <groupId>org.springframework.boot</groupId>

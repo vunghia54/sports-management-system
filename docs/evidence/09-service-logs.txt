@@ -1,0 +1,218 @@
+﻿================================================================================
+1. LOGS OF MATCH-SERVICE (CONSUMER)
+================================================================================
+sports-match-service  | 2026-11-23T10:52:39.922+07:00  INFO 1 --- [match-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+sports-match-service  | 2026-11-23T10:52:47.058+07:00  WARN 1 --- [match-service] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+sports-match-service  | 
+sports-match-service  | Using generated security password: <REDACTED>
+sports-match-service  | 
+sports-match-service  | This generated password is for development use only. Your security configuration must be updated before running your application in production.
+sports-match-service  | 
+sports-match-service  | 2026-11-23T10:52:47.322+07:00  INFO 1 --- [match-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+sports-match-service  | 2026-11-23T10:52:59.011+07:00  INFO 1 --- [match-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+sports-match-service  | 2026-11-23T10:52:59.740+07:00  WARN 1 --- [match-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+sports-match-service  | 2026-11-23T10:52:59.849+07:00  INFO 1 --- [match-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+sports-match-service  | 2026-11-23T10:53:00.602+07:00  INFO 1 --- [match-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+sports-match-service  | 2026-11-23T10:53:01.084+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+sports-match-service  | 2026-11-23T10:53:01.103+07:00  INFO 1 --- [match-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+sports-match-service  | 2026-11-23T10:53:01.268+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+sports-match-service  | 2026-11-23T10:53:01.269+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+sports-match-service  | 2026-11-23T10:53:01.270+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+sports-match-service  | 2026-11-23T10:53:01.270+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+sports-match-service  | 2026-11-23T10:53:01.271+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+sports-match-service  | 2026-11-23T10:53:01.283+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+sports-match-service  | 2026-11-23T10:53:01.284+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+sports-match-service  | 2026-11-23T10:53:02.661+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+sports-match-service  | 2026-11-23T10:53:02.668+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+sports-match-service  | 2026-11-23T10:53:02.679+07:00  INFO 1 --- [match-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+sports-match-service  | 2026-11-23T10:53:02.705+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1795405982702 with initial instances count: 5
+sports-match-service  | 2026-11-23T10:53:02.727+07:00  INFO 1 --- [match-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application MATCH-SERVICE with eureka with status UP
+sports-match-service  | 2026-11-23T10:53:02.728+07:00  INFO 1 --- [match-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1795405982728, current=UP, previous=STARTING]
+sports-match-service  | 2026-11-23T10:53:02.758+07:00  INFO 1 --- [match-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MATCH-SERVICE/match-service:8082: registering service...
+sports-match-service  | 2026-11-23T10:53:02.823+07:00  INFO 1 --- [match-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8082 (http) with context path '/'
+sports-match-service  | 2026-11-23T10:53:02.844+07:00  INFO 1 --- [match-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8082
+sports-match-service  | 2026-11-23T10:53:02.907+07:00  INFO 1 --- [match-service] [           main] c.s.m.match.MatchServiceApplication      : Started MatchServiceApplication in 79.795 seconds (process running for 88.227)
+sports-match-service  | 2026-11-23T10:53:02.995+07:00  INFO 1 --- [match-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_MATCH-SERVICE/match-service:8082 - registration status: 204
+sports-match-service  | 2026-11-23T10:53:03.179+07:00  WARN 1 --- [match-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+sports-match-service  | 2026-11-23T10:53:03.180+07:00  WARN 1 --- [match-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+sports-match-service  | 2026-11-23T10:53:03.774+07:00  INFO 1 --- [match-service] [nio-8082-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+sports-match-service  | 2026-11-23T10:53:03.775+07:00  INFO 1 --- [match-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+sports-match-service  | 2026-11-23T10:53:03.782+07:00  INFO 1 --- [match-service] [nio-8082-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 6 ms
+sports-match-service  | 2026-11-23T10:53:04.324+07:00  INFO 1 --- [match-service] [nio-8082-exec-1] o.s.a.r.c.CachingConnectionFactory       : Attempting to connect to: [rabbitmq:5672]
+sports-match-service  | 2026-11-23T10:53:04.828+07:00  INFO 1 --- [match-service] [nio-8082-exec-1] o.s.a.r.c.CachingConnectionFactory       : Created new connection: rabbitConnectionFactory#12e5f7cb:0/SimpleConnection@48379a84 [delegate=amqp://guest@172.19.0.4:5672/, localPort=37506]
+sports-match-service  | Hibernate: 
+sports-match-service  |     select
+sports-match-service  |         m1_0.id,
+sports-match-service  |         m1_0.competition_id,
+sports-match-service  |         m1_0.group_name,
+sports-match-service  |         m1_0.location,
+sports-match-service  |         m1_0.match_time,
+sports-match-service  |         m1_0.owner_username,
+sports-match-service  |         m1_0.participant1,
+sports-match-service  |         m1_0.participant1_id,
+sports-match-service  |         m1_0.participant2,
+sports-match-service  |         m1_0.participant2_id,
+sports-match-service  |         m1_0.referee,
+sports-match-service  |         m1_0.referee_username,
+sports-match-service  |         m1_0.round,
+sports-match-service  |         m1_0.status,
+sports-match-service  |         m1_0.tournament_id 
+sports-match-service  |     from
+sports-match-service  |         matches m1_0 
+sports-match-service  |     where
+sports-match-service  |         m1_0.id=?
+
+
+================================================================================
+2. LOGS OF TOURNAMENT-SERVICE INSTANCE 1 & INSTANCE 2 (PROVIDER)
+================================================================================
+sports-tournament-service-1  | 2026-11-23T10:52:56.237+07:00  WARN 1 --- [tournament-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+sports-tournament-service-1  | 2026-11-23T10:52:56.264+07:00  INFO 1 --- [tournament-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+sports-tournament-service-1  | 2026-11-23T10:52:57.069+07:00  INFO 1 --- [tournament-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+sports-tournament-service-1  | 2026-11-23T10:52:57.269+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+sports-tournament-service-1  | 2026-11-23T10:52:57.328+07:00  INFO 1 --- [tournament-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+sports-tournament-service-1  | 2026-11-23T10:52:57.478+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+sports-tournament-service-1  | 2026-11-23T10:52:57.478+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+sports-tournament-service-2  | 	Autocommit mode: undefined/unknown
+sports-tournament-service-2  | 	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+sports-tournament-service-1  | 2026-11-23T10:52:57.479+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+sports-tournament-service-1  | 2026-11-23T10:52:57.479+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+sports-tournament-service-2  | 	JDBC fetch size: none
+sports-tournament-service-2  | 	Pool: DataSourceConnectionProvider
+sports-tournament-service-2  | 	Minimum pool size: undefined/unknown
+sports-tournament-service-2  | 	Maximum pool size: undefined/unknown
+sports-tournament-service-1  | 2026-11-23T10:52:57.479+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+sports-tournament-service-2  | 2026-11-23T10:52:33.272+07:00  INFO 1 --- [tournament-service] [           main] org.hibernate.orm.core                   : HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+sports-tournament-service-2  | 2026-11-23T10:52:33.451+07:00  INFO 1 --- [tournament-service] [           main] j.LocalContainerEntityManagerFactoryBean : Initialized JPA EntityManagerFactory for persistence unit 'default'
+sports-tournament-service-2  | 2026-11-23T10:52:34.270+07:00  INFO 1 --- [tournament-service] [           main] o.s.d.j.r.query.QueryEnhancerFactories   : Hibernate is in classpath; If applicable, HQL parser will be used.
+sports-tournament-service-2  | 2026-11-23T10:52:41.093+07:00  WARN 1 --- [tournament-service] [           main] .s.a.UserDetailsServiceAutoConfiguration : 
+sports-tournament-service-1  | 2026-11-23T10:52:57.480+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+sports-tournament-service-2  | 
+sports-tournament-service-1  | 2026-11-23T10:52:57.480+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+sports-tournament-service-1  | 2026-11-23T10:52:59.584+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+sports-tournament-service-2  | Using generated security password: <REDACTED>
+sports-tournament-service-1  | 2026-11-23T10:52:59.601+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+sports-tournament-service-1  | 2026-11-23T10:52:59.610+07:00  INFO 1 --- [tournament-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+sports-tournament-service-1  | 2026-11-23T10:52:59.628+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1795405979622 with initial instances count: 4
+sports-tournament-service-1  | 2026-11-23T10:52:59.688+07:00  INFO 1 --- [tournament-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application TOURNAMENT-SERVICE with eureka with status UP
+sports-tournament-service-1  | 2026-11-23T10:52:59.712+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1795405979712, current=UP, previous=STARTING]
+sports-tournament-service-1  | 2026-11-23T10:52:59.715+07:00  INFO 1 --- [tournament-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TOURNAMENT-SERVICE/tournament-service:8081: registering service...
+sports-tournament-service-1  | 2026-11-23T10:53:00.159+07:00  INFO 1 --- [tournament-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8081 (http) with context path '/'
+sports-tournament-service-1  | 2026-11-23T10:53:00.168+07:00  INFO 1 --- [tournament-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8081
+sports-tournament-service-2  | 
+sports-tournament-service-2  | This generated password is for development use only. Your security configuration must be updated before running your application in production.
+sports-tournament-service-2  | 
+sports-tournament-service-2  | 2026-11-23T10:52:41.483+07:00  INFO 1 --- [tournament-service] [           main] r$InitializeUserDetailsManagerConfigurer : Global AuthenticationManager configured with UserDetailsService bean with name inMemoryUserDetailsManager
+sports-tournament-service-1  | 2026-11-23T10:53:00.251+07:00  INFO 1 --- [tournament-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TOURNAMENT-SERVICE/tournament-service:8081 - registration status: 204
+sports-tournament-service-1  | 2026-11-23T10:53:00.348+07:00  INFO 1 --- [tournament-service] [           main] c.s.m.t.TournamentServiceApplication     : Started TournamentServiceApplication in 81.823 seconds (process running for 86.636)
+sports-tournament-service-1  | 2026-11-23T10:53:00.654+07:00  WARN 1 --- [tournament-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+sports-tournament-service-2  | 2026-11-23T10:52:50.200+07:00  INFO 1 --- [tournament-service] [           main] DiscoveryClientOptionalArgsConfiguration : Eureka HTTP Client uses RestClient.
+sports-tournament-service-1  | 2026-11-23T10:53:00.655+07:00  WARN 1 --- [tournament-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+sports-tournament-service-2  | 2026-11-23T10:52:50.524+07:00  WARN 1 --- [tournament-service] [           main] iguration$LoadBalancerCaffeineWarnLogger : Spring Cloud LoadBalancer is currently working with the default cache. While this cache implementation is useful for development and tests, it's recommended to use Caffeine cache in production.You can switch to using Caffeine cache, by adding it and org.springframework.cache.caffeine.CaffeineCacheManager to the classpath.
+sports-tournament-service-1  | 2026-11-23T10:53:03.149+07:00  INFO 1 --- [tournament-service] [nio-8081-exec-2] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+sports-tournament-service-2  | 2026-11-23T10:52:50.580+07:00  INFO 1 --- [tournament-service] [           main] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 2 endpoints beneath base path '/actuator'
+sports-tournament-service-1  | 2026-11-23T10:53:03.149+07:00  INFO 1 --- [tournament-service] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+sports-tournament-service-2  | 2026-11-23T10:52:51.273+07:00  INFO 1 --- [tournament-service] [           main] o.s.c.n.eureka.InstanceInfoFactory       : Setting initial instance status as: STARTING
+sports-tournament-service-1  | 2026-11-23T10:53:03.155+07:00  INFO 1 --- [tournament-service] [nio-8081-exec-2] o.s.web.servlet.DispatcherServlet        : Completed initialization in 5 ms
+sports-tournament-service-2  | 2026-11-23T10:52:51.444+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Initializing Eureka in region us-east-1
+sports-tournament-service-2  | 2026-11-23T10:52:51.510+07:00  INFO 1 --- [tournament-service] [           main] c.n.d.s.r.aws.ConfigClusterResolver      : Resolving eureka endpoints via configuration
+sports-tournament-service-2  | 2026-11-23T10:52:51.576+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Disable delta property : false
+sports-tournament-service-1  | >>> [tournament-service:8081] Handling GET /api/v1/tournaments/1
+sports-tournament-service-2  | 2026-11-23T10:52:51.583+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Single vip registry refresh property : null
+sports-tournament-service-2  | 2026-11-23T10:52:51.584+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Force full registry fetch : false
+sports-tournament-service-1  | Hibernate: 
+sports-tournament-service-1  |     select
+sports-tournament-service-1  |         t1_0.id,
+sports-tournament-service-1  |         t1_0.description,
+sports-tournament-service-1  |         t1_0.end_date,
+sports-tournament-service-2  | 2026-11-23T10:52:51.584+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Application is null : false
+sports-tournament-service-1  |         t1_0.location,
+sports-tournament-service-1  |         t1_0.name,
+sports-tournament-service-1  |         t1_0.organizer_username,
+sports-tournament-service-1  |         t1_0.registration_end_date,
+sports-tournament-service-2  | 2026-11-23T10:52:51.585+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Registered Applications size is zero : true
+sports-tournament-service-1  |         t1_0.registration_start_date,
+sports-tournament-service-2  | 2026-11-23T10:52:51.593+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Application version is -1: true
+sports-tournament-service-1  |         t1_0.start_date,
+sports-tournament-service-1  |         t1_0.status 
+sports-tournament-service-1  |     from
+sports-tournament-service-1  |         tournaments t1_0 
+sports-tournament-service-1  |     where
+sports-tournament-service-1  |         t1_0.id=?
+sports-tournament-service-2  | 2026-11-23T10:52:51.594+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Getting all instance registry info from the eureka server
+sports-tournament-service-2  | 2026-11-23T10:52:53.099+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : The response status is 200
+sports-tournament-service-2  | 2026-11-23T10:52:53.103+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Starting heartbeat executor: renew interval is: 5
+sports-tournament-service-2  | 2026-11-23T10:52:53.115+07:00  INFO 1 --- [tournament-service] [           main] c.n.discovery.InstanceInfoReplicator     : InstanceInfoReplicator onDemand update allowed rate per min is 4
+sports-tournament-service-2  | 2026-11-23T10:52:53.124+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Discovery Client initialized at timestamp 1795405973122 with initial instances count: 1
+sports-tournament-service-2  | 2026-11-23T10:52:53.151+07:00  INFO 1 --- [tournament-service] [           main] o.s.c.n.e.s.EurekaServiceRegistry        : Registering application TOURNAMENT-SERVICE with eureka with status UP
+sports-tournament-service-2  | 2026-11-23T10:52:53.158+07:00  INFO 1 --- [tournament-service] [           main] com.netflix.discovery.DiscoveryClient    : Saw local status change event StatusChangeEvent [timestamp=1795405973158, current=UP, previous=STARTING]
+sports-tournament-service-2  | 2026-11-23T10:52:53.161+07:00  INFO 1 --- [tournament-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TOURNAMENT-SERVICE/tournament-service:8091: registering service...
+sports-tournament-service-2  | 2026-11-23T10:52:53.362+07:00  INFO 1 --- [tournament-service] [           main] o.s.boot.tomcat.TomcatWebServer          : Tomcat started on port 8091 (http) with context path '/'
+sports-tournament-service-2  | 2026-11-23T10:52:53.375+07:00  INFO 1 --- [tournament-service] [           main] .s.c.n.e.s.EurekaAutoServiceRegistration : Updating port to 8091
+sports-tournament-service-2  | 2026-11-23T10:52:53.484+07:00  INFO 1 --- [tournament-service] [           main] c.s.m.t.TournamentServiceApplication     : Started TournamentServiceApplication in 73.692 seconds (process running for 79.979)
+sports-tournament-service-2  | 2026-11-23T10:52:53.644+07:00  INFO 1 --- [tournament-service] [foReplicator-%d] com.netflix.discovery.DiscoveryClient    : DiscoveryClient_TOURNAMENT-SERVICE/tournament-service:8091 - registration status: 204
+sports-tournament-service-2  | 2026-11-23T10:52:53.907+07:00  WARN 1 --- [tournament-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /v3/api-docs endpoint is enabled by default. To disable it in production, set the property 'springdoc.api-docs.enabled=false'
+sports-tournament-service-2  | 2026-11-23T10:52:53.909+07:00  WARN 1 --- [tournament-service] [           main] o.s.core.events.SpringDocAppInitializer  : SpringDoc /swagger-ui.html endpoint is enabled by default. To disable it in production, set the property 'springdoc.swagger-ui.enabled=false'
+sports-tournament-service-2  | 2026-11-23T10:53:02.685+07:00  INFO 1 --- [tournament-service] [nio-8091-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+sports-tournament-service-2  | 2026-11-23T10:53:02.701+07:00  INFO 1 --- [tournament-service] [nio-8091-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+sports-tournament-service-2  | 2026-11-23T10:53:02.784+07:00  INFO 1 --- [tournament-service] [nio-8091-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 68 ms
+
+
+================================================================================
+3. LOGS OF SERVICE-REGISTRY (NETFLIX EUREKA SERVER)
+================================================================================
+sports-service-registry  | 2026-11-23T10:51:49.437+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:51:52.455+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 18ms
+sports-service-registry  | 2026-11-23T10:51:55.455+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:51:58.456+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 2ms
+sports-service-registry  | 2026-11-23T10:52:01.461+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 4ms
+sports-service-registry  | 2026-11-23T10:52:04.462+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:07.462+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:10.462+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:13.463+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:16.463+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:19.463+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:22.468+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 5ms
+sports-service-registry  | 2026-11-23T10:52:22.603+07:00  INFO 1 --- [service-registry] [nio-8761-exec-3] c.n.e.registry.AbstractInstanceRegistry  : Registered instance API-GATEWAY/api-gateway:8080 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:52:25.468+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:28.473+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 7ms
+sports-service-registry  | 2026-11-23T10:52:31.474+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:34.473+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:37.474+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:40.481+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 7ms
+sports-service-registry  | 2026-11-23T10:52:43.485+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 4ms
+sports-service-registry  | 2026-11-23T10:52:46.485+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:49.485+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:52.194+07:00  INFO 1 --- [service-registry] [nio-8761-exec-9] c.n.e.registry.AbstractInstanceRegistry  : Registered instance AUTH-SERVICE/auth-service:8083 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:52:52.485+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:53.634+07:00  INFO 1 --- [service-registry] [nio-8761-exec-2] c.n.e.registry.AbstractInstanceRegistry  : Registered instance TOURNAMENT-SERVICE/tournament-service:8091 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:52:54.774+07:00  INFO 1 --- [service-registry] [nio-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Registered instance RANKING-SERVICE/ranking-service:8088 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:52:55.485+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:52:57.644+07:00  INFO 1 --- [service-registry] [nio-8761-exec-3] c.n.e.registry.AbstractInstanceRegistry  : Registered instance ATHLETE-SERVICE/athlete-service:8086 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:52:58.486+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 4ms
+sports-service-registry  | 2026-11-23T10:53:00.207+07:00  INFO 1 --- [service-registry] [nio-8761-exec-2] c.n.e.registry.AbstractInstanceRegistry  : Registered instance TOURNAMENT-SERVICE/tournament-service:8081 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:53:00.517+07:00  INFO 1 --- [service-registry] [nio-8761-exec-4] c.n.e.registry.AbstractInstanceRegistry  : Registered instance TEAM-SERVICE/team-service:8085 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:53:01.486+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:53:02.984+07:00  INFO 1 --- [service-registry] [nio-8761-exec-1] c.n.e.registry.AbstractInstanceRegistry  : Registered instance MATCH-SERVICE/match-service:8082 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:53:04.486+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:53:05.062+07:00  INFO 1 --- [service-registry] [nio-8761-exec-3] c.n.e.registry.AbstractInstanceRegistry  : Registered instance NOTIFICATION-SERVICE/notification-service:8084 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:53:05.576+07:00  INFO 1 --- [service-registry] [nio-8761-exec-6] c.n.e.registry.AbstractInstanceRegistry  : Registered instance RESULT-SERVICE/result-service:8087 with status UP (replication=false)
+sports-service-registry  | 2026-11-23T10:53:07.486+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:53:10.486+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:53:13.487+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 0ms
+sports-service-registry  | 2026-11-23T10:53:16.488+07:00  INFO 1 --- [service-registry] [a-EvictionTimer] c.n.e.registry.AbstractInstanceRegistry  : Running the evict task with compensationTime 1ms
+
+
+================================================================================
+4. LOGS OF POSTGRES-DB (DATABASE-PER-SERVICE)
+================================================================================
+sports-postgres  | 
+sports-postgres  | PostgreSQL Database directory appears to contain a database; Skipping initialization
+sports-postgres  | 
+sports-postgres  | 2026-11-23 03:51:21.770 UTC [1] LOG:  starting PostgreSQL 15.20 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+sports-postgres  | 2026-11-23 03:51:21.770 UTC [1] LOG:  listening on IPv4 address "0.0.0.0", port 5432
+sports-postgres  | 2026-11-23 03:51:21.770 UTC [1] LOG:  listening on IPv6 address "::", port 5432
+sports-postgres  | 2026-11-23 03:51:21.778 UTC [1] LOG:  listening on Unix socket "/run/postgresql/.s.PGSQL.5432"
+sports-postgres  | 2026-11-23 03:51:21.792 UTC [31] LOG:  database system was shut down at 2026-11-23 03:51:18 UTC
+sports-postgres  | 2026-11-23 03:51:21.802 UTC [1] LOG:  database system is ready to accept connections
+

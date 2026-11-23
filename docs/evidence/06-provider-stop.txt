@@ -1,0 +1,94 @@
+﻿====================================================================
+DEP03 - KET QUA KHI DUNG PROVIDER (TOURNAMENT-SERVICE)
+====================================================================
+{
+    "testCase":  "DEP03",
+    "timestamp":  "2026-11-23T10:50:30+07:00",
+    "partialStopFailover":  {
+                                "stoppedContainer":  "sports-tournament-service-1 (:8081)",
+                                "activeInstance":  "tournament-service:8091",
+                                "createdMatchId":  2,
+                                "httpStatus":  201,
+                                "result":  "PASS"
+                            },
+    "fullProviderStop":  {
+                             "stoppedContainers":  [
+                                                       "sports-tournament-service-1 (:8081)",
+                                                       "sports-tournament-service-2 (:8091)"
+                                                   ],
+                             "consumerEndpoint":  "POST http://localhost:8082/api/v1/matches",
+                             "httpStatus":  503,
+                             "responseBody":  {
+                                                  "status":  503,
+                                                  "message":  "Tournament Service (TOURNAMENT-SERVICE) is unavailable when verifying Tournament ID: 1",
+                                                  "errors":  null
+                                              },
+                             "matchesBeforeAttempt":  1,
+                             "matchesAfterAttempt":  1,
+                             "noCorruptedMatchSaved":  true,
+                             "result":  "PASS"
+                         }
+}
+
+--- DOCKER LOGS MATCH-SERVICE & TOURNAMENT-SERVICE ---
+sports-match-service  |         m1_0.participant2_id,
+sports-match-service  |         m1_0.referee,
+sports-match-service  |         m1_0.referee_username,
+sports-match-service  |         m1_0.round,
+sports-match-service  |         m1_0.status,
+sports-match-service  |         m1_0.tournament_id 
+sports-match-service  |     from
+sports-match-service  |         matches m1_0
+sports-match-service  | Hibernate: 
+sports-match-service  |     insert 
+sports-match-service  |     into
+sports-match-service  |         matches
+sports-match-service  |         (competition_id, group_name, location, match_time, owner_username, participant1, participant1_id, participant2, participant2_id, referee, referee_username, round, status, tournament_id) 
+sports-match-service  |     values
+sports-match-service  |         (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+sports-match-service  | [MATCH CREATED] ID = 2
+sports-match-service  | Hibernate: 
+sports-match-service  |     select
+sports-match-service  |         m1_0.id,
+sports-match-service  |         m1_0.competition_id,
+sports-match-service  |         m1_0.group_name,
+sports-match-service  |         m1_0.location,
+sports-match-service  |         m1_0.match_time,
+sports-match-service  |         m1_0.owner_username,
+sports-match-service  |         m1_0.participant1,
+sports-match-service  |         m1_0.participant1_id,
+sports-match-service  |         m1_0.participant2,
+sports-match-service  |         m1_0.participant2_id,
+sports-match-service  |         m1_0.referee,
+sports-match-service  |         m1_0.referee_username,
+sports-match-service  |         m1_0.round,
+sports-match-service  |         m1_0.status,
+sports-match-service  |         m1_0.tournament_id 
+sports-match-service  |     from
+sports-match-service  |         matches m1_0 
+sports-match-service  |     where
+sports-match-service  |         m1_0.competition_id=?
+sports-match-service  | 2026-11-23T10:50:30.567+07:00  WARN 1 --- [match-service] [nio-8082-exec-3] o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: tournament-service
+sports-match-service  | 2026-11-23T10:50:30.570+07:00  WARN 1 --- [match-service] [nio-8082-exec-3] o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: tournament-service
+sports-match-service  | Hibernate: 
+sports-match-service  |     select
+sports-match-service  |         m1_0.id,
+sports-match-service  |         m1_0.competition_id,
+sports-match-service  |         m1_0.group_name,
+sports-match-service  |         m1_0.location,
+sports-match-service  |         m1_0.match_time,
+sports-match-service  |         m1_0.owner_username,
+sports-match-service  |         m1_0.participant1,
+sports-match-service  |         m1_0.participant1_id,
+sports-match-service  |         m1_0.participant2,
+sports-match-service  |         m1_0.participant2_id,
+sports-match-service  |         m1_0.referee,
+sports-match-service  |         m1_0.referee_username,
+sports-match-service  |         m1_0.round,
+sports-match-service  |         m1_0.status,
+sports-match-service  |         m1_0.tournament_id 
+sports-match-service  |     from
+sports-match-service  |         matches m1_0 
+sports-match-service  |     where
+sports-match-service  |         m1_0.competition_id=?
+

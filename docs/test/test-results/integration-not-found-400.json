@@ -1,0 +1,22 @@
+﻿{
+    "scenario":  "Consumer (match-service) calls Provider (tournament-service) with non-existent Tournament ID (999999)",
+    "timestamp":  "2026-11-23T10:50:16+07:00",
+    "endpoint":  "POST http://localhost:8082/api/v1/matches",
+    "requestBody":  {
+                        "competitionId":  1,
+                        "participant1Id":  1,
+                        "location":  "SVD My Dinh",
+                        "matchTime":  "2026-11-26T19:00:00",
+                        "participant2Id":  2,
+                        "status":  "SCHEDULED",
+                        "tournamentId":  999999,
+                        "round":  "Vong Loi 404"
+                    },
+    "httpStatus":  400,
+    "responseBody":  {
+                         "status":  400,
+                         "message":  "Invalid tournament ID: 999999",
+                         "errors":  null
+                     },
+    "result":  "PASS"
+}

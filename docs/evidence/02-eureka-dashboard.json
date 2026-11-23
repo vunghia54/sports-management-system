@@ -1,0 +1,121 @@
+﻿{
+    "testCase":  "DEP01",
+    "timestamp":  "2026-11-23T10:50:06+07:00",
+    "eurekaUrl":  "http://localhost:8761/eureka/apps",
+    "services":  [
+                     {
+                         "serviceId":  "ATHLETE-SERVICE",
+                         "instanceCount":  1,
+                         "instances":  [
+                                           {
+                                               "instanceId":  "athlete-service:8086",
+                                               "ipAddr":  "172.19.0.10",
+                                               "port":  8086,
+                                               "status":  "UP"
+                                           }
+                                       ]
+                     },
+                     {
+                         "serviceId":  "API-GATEWAY",
+                         "instanceCount":  1,
+                         "instances":  [
+                                           {
+                                               "instanceId":  "api-gateway:8080",
+                                               "ipAddr":  "172.19.0.12",
+                                               "port":  8080,
+                                               "status":  "UP"
+                                           }
+                                       ]
+                     },
+                     {
+                         "serviceId":  "TOURNAMENT-SERVICE",
+                         "instanceCount":  2,
+                         "instances":  [
+                                           {
+                                               "instanceId":  "tournament-service:8081",
+                                               "ipAddr":  "172.19.0.6",
+                                               "port":  8081,
+                                               "status":  "UP"
+                                           },
+                                           {
+                                               "instanceId":  "tournament-service:8091",
+                                               "ipAddr":  "172.19.0.5",
+                                               "port":  8091,
+                                               "status":  "UP"
+                                           }
+                                       ]
+                     },
+                     {
+                         "serviceId":  "AUTH-SERVICE",
+                         "instanceCount":  1,
+                         "instances":  [
+                                           {
+                                               "instanceId":  "auth-service:8083",
+                                               "ipAddr":  "172.19.0.14",
+                                               "port":  8083,
+                                               "status":  "UP"
+                                           }
+                                       ]
+                     },
+                     {
+                         "serviceId":  "MATCH-SERVICE",
+                         "instanceCount":  1,
+                         "instances":  [
+                                           {
+                                               "instanceId":  "match-service:8082",
+                                               "ipAddr":  "172.19.0.9",
+                                               "port":  8082,
+                                               "status":  "UP"
+                                           }
+                                       ]
+                     },
+                     {
+                         "serviceId":  "RANKING-SERVICE",
+                         "instanceCount":  1,
+                         "instances":  [
+                                           {
+                                               "instanceId":  "ranking-service:8088",
+                                               "ipAddr":  "172.19.0.8",
+                                               "port":  8088,
+                                               "status":  "UP"
+                                           }
+                                       ]
+                     },
+                     {
+                         "serviceId":  "TEAM-SERVICE",
+                         "instanceCount":  1,
+                         "instances":  [
+                                           {
+                                               "instanceId":  "team-service:8085",
+                                               "ipAddr":  "172.19.0.11",
+                                               "port":  8085,
+                                               "status":  "UP"
+                                           }
+                                       ]
+                     },
+                     {
+                         "serviceId":  "RESULT-SERVICE",
+                         "instanceCount":  1,
+                         "instances":  [
+                                           {
+                                               "instanceId":  "result-service:8087",
+                                               "ipAddr":  "172.19.0.13",
+                                               "port":  8087,
+                                               "status":  "UP"
+                                           }
+                                       ]
+                     },
+                     {
+                         "serviceId":  "NOTIFICATION-SERVICE",
+                         "instanceCount":  1,
+                         "instances":  [
+                                           {
+                                               "instanceId":  "notification-service:8084",
+                                               "ipAddr":  "172.19.0.7",
+                                               "port":  8084,
+                                               "status":  "UP"
+                                           }
+                                       ]
+                     }
+                 ]
+}

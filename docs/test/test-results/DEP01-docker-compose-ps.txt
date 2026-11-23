@@ -1,0 +1,15 @@
+﻿NAME                          IMAGE                                                COMMAND                  SERVICE                CREATED         STATUS                   PORTS
+sports-api-gateway            sports-management-system-main-api-gateway            "java -jar app.jar"      api-gateway            5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8080->8080/tcp, [::]:8080->8080/tcp
+sports-athlete-service        sports-management-system-main-athlete-service        "java -jar app.jar"      athlete-service        5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8086->8086/tcp, [::]:8086->8086/tcp
+sports-auth-service           sports-management-system-main-auth-service           "java -jar app.jar"      auth-service           5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8083->8083/tcp, [::]:8083->8083/tcp
+sports-match-service          sports-management-system-main-match-service          "java -jar app.jar"      match-service          5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp
+sports-notification-service   sports-management-system-main-notification-service   "java -jar app.jar"      notification-service   5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8084->8084/tcp, [::]:8084->8084/tcp
+sports-postgres               postgres:15-alpine                                   "docker-entrypoint.s…"   postgres-db            5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:5432->5432/tcp, [::]:5432->5432/tcp
+sports-rabbitmq               rabbitmq:3-management-alpine                         "docker-entrypoint.s…"   rabbitmq               5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:5672->5672/tcp, [::]:5672->5672/tcp, 0.0.0.0:15672->15672/tcp, [::]:15672->15672/tcp
+sports-ranking-service        sports-management-system-main-ranking-service        "java -jar app.jar"      ranking-service        5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8088->8088/tcp, [::]:8088->8088/tcp
+sports-result-service         sports-management-system-main-result-service         "java -jar app.jar"      result-service         5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8087->8087/tcp, [::]:8087->8087/tcp
+sports-service-registry       sports-management-system-main-service-registry       "java -jar app.jar"      service-registry       5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8761->8761/tcp, [::]:8761->8761/tcp
+sports-team-service           sports-management-system-main-team-service           "java -jar app.jar"      team-service           5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8085->8085/tcp, [::]:8085->8085/tcp
+sports-tournament-service-1   sports-management-system-main-tournament-service     "java -jar app.jar"      tournament-service     5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+sports-tournament-service-2   sports-management-system-main-tournament-service-2   "java -jar app.jar"      tournament-service-2   5 minutes ago   Up 5 minutes (healthy)   0.0.0.0:8091->8091/tcp, [::]:8091->8091/tcp
+

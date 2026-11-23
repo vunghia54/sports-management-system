@@ -1,0 +1,155 @@
+﻿{
+    "scenario":  "Consumer (match-service) calls Provider (tournament-service) with valid Tournament ID",
+    "timestamp":  "2026-11-23T10:50:16+07:00",
+    "endpoint":  "POST http://localhost:8082/api/v1/matches",
+    "httpStatus":  201,
+    "providerInstanceHeader":  "tournament-service:8091",
+    "createdMatch":  {
+                         "id":  1,
+                         "tournamentId":  1,
+                         "round":  "Vong 1 - Bang A",
+                         "matchTime":  "2026-11-25T19:00:00",
+                         "location":  "SVD My Dinh",
+                         "participant1":  "CLB Ha Noi TH8 (6162)",
+                         "participant2":  "CLB Viettel TH8 (6162)",
+                         "status":  "SCHEDULED",
+                         "competitionId":  1,
+                         "groupName":  null,
+                         "ownerUsername":  "organizer1",
+                         "participant1Id":  1,
+                         "participant2Id":  2,
+                         "penaltyScore1":  null,
+                         "penaltyScore2":  null,
+                         "referee":  null,
+                         "refereeUsername":  "referee1",
+                         "scoreParticipant1":  null,
+                         "scoreParticipant2":  null
+                     },
+    "loadBalancing20Calls":  {
+                                 "totalRequests":  20,
+                                 "instance8081":  10,
+                                 "instance8091":  10,
+                                 "details":  [
+                                                 {
+                                                     "requestNumber":  1,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  2,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  3,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  4,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  5,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  6,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  7,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  8,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  9,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  10,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  11,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  12,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  13,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  14,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  15,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  16,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  17,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  18,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  19,
+                                                     "instanceId":  "tournament-service:8081",
+                                                     "port":  8081,
+                                                     "status":  "200 OK"
+                                                 },
+                                                 {
+                                                     "requestNumber":  20,
+                                                     "instanceId":  "tournament-service:8091",
+                                                     "port":  8091,
+                                                     "status":  "200 OK"
+                                                 }
+                                             ]
+                             }
+}

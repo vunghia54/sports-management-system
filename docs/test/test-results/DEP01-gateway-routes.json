@@ -1,0 +1,49 @@
+﻿{
+    "gateway":  "API-GATEWAY",
+    "port":  8080,
+    "routes":  {
+                   "/api/v1/auth":  "auth-service",
+                   "/api/v1/tournaments":  "tournament-service",
+                   "/api/v1/sports":  "tournament-service",
+                   "/api/v1/competitions":  "tournament-service",
+                   "/api/v1/matches":  "match-service",
+                   "/api/v1/registrations":  "match-service",
+                   "/api/v1/participants":  "match-service",
+                   "/api/v1/teams":  "team-service",
+                   "/api/v1/athletes":  "athlete-service",
+                   "/api/v1/results":  "result-service",
+                   "/api/v1/rankings":  "ranking-service",
+                   "/api/v1/notifications":  "notification-service"
+               },
+    "discoveredServicesInEureka":  {
+                                       "API-GATEWAY":  [
+                                                           "api-gateway:8080 (http://172.19.0.12:8080)"
+                                                       ],
+                                       "AUTH-SERVICE":  [
+                                                            "auth-service:8083 (http://172.19.0.14:8083)"
+                                                        ],
+                                       "TOURNAMENT-SERVICE":  [
+                                                                  "tournament-service:8091 (http://172.19.0.5:8091)",
+                                                                  "tournament-service:8081 (http://172.19.0.6:8081)"
+                                                              ],
+                                       "RANKING-SERVICE":  [
+                                                               "ranking-service:8088 (http://172.19.0.8:8088)"
+                                                           ],
+                                       "TEAM-SERVICE":  [
+                                                            "team-service:8085 (http://172.19.0.11:8085)"
+                                                        ],
+                                       "ATHLETE-SERVICE":  [
+                                                               "athlete-service:8086 (http://172.19.0.10:8086)"
+                                                           ],
+                                       "RESULT-SERVICE":  [
+                                                              "result-service:8087 (http://172.19.0.13:8087)"
+                                                          ],
+                                       "NOTIFICATION-SERVICE":  [
+                                                                    "notification-service:8084 (http://172.19.0.7:8084)"
+                                                                ],
+                                       "MATCH-SERVICE":  [
+                                                             "match-service:8082 (http://172.19.0.9:8082)"
+                                                         ]
+                                   },
+    "timestamp":  "2026-11-23T10:50:06.559541961"
+}
