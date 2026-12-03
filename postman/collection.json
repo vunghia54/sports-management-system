@@ -1,0 +1,1785 @@
+{
+  "info": {
+    "_postman_id": "bai-kiem-tra-so-2-sports-microservices",
+    "name": "Bài Kiểm Tra Số 2 - Tích hợp Dịch vụ, Service Registry & Vận hành (TH6-TH7-TH8)",
+    "description": "Bộ kiểm thử Postman tổng hợp cho Bài kiểm tra số 2 (PTPM Hướng dịch vụ 2026): Kiểm chứng Eureka Registry (:8761), Cân bằng tải 2 instance Tournament (:8081 & :8091), Actuator Health, X-Request-Id, Tích hợp đồng bộ S2S, Xử lý lỗi 400/401/403 và Luồng bất đồng bộ RabbitMQ (MatchFinishedEvent -> Notification).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "eurekaUrl",
+      "value": "http://localhost:8761"
+    },
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "authServiceUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "tournamentInstance1Url",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "tournamentInstance2Url",
+      "value": "http://localhost:8091"
+    },
+    {
+      "key": "matchServiceUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "teamServiceUrl",
+      "value": "http://localhost:8085"
+    },
+    {
+      "key": "athleteServiceUrl",
+      "value": "http://localhost:8086"
+    },
+    {
+      "key": "runTag",
+      "value": ""
+    },
+    {
+      "key": "regStart",
+      "value": ""
+    },
+    {
+      "key": "regEnd",
+      "value": ""
+    },
+    {
+      "key": "tourStart",
+      "value": ""
+    },
+    {
+      "key": "tourEnd",
+      "value": ""
+    },
+    {
+      "key": "matchTimeDynamic",
+      "value": ""
+    },
+    {
+      "key": "dobDynamic",
+      "value": ""
+    },
+    {
+      "key": "cccd1",
+      "value": ""
+    },
+    {
+      "key": "cccd2",
+      "value": ""
+    },
+    {
+      "key": "jwtToken",
+      "value": ""
+    },
+    {
+      "key": "mgrToken",
+      "value": ""
+    },
+    {
+      "key": "sportId",
+      "value": ""
+    },
+    {
+      "key": "tournamentId",
+      "value": ""
+    },
+    {
+      "key": "competitionId",
+      "value": ""
+    },
+    {
+      "key": "ath1Id",
+      "value": ""
+    },
+    {
+      "key": "ath2Id",
+      "value": ""
+    },
+    {
+      "key": "team1Id",
+      "value": ""
+    },
+    {
+      "key": "team2Id",
+      "value": ""
+    },
+    {
+      "key": "reg1Id",
+      "value": ""
+    },
+    {
+      "key": "reg2Id",
+      "value": ""
+    },
+    {
+      "key": "participant1Id",
+      "value": ""
+    },
+    {
+      "key": "participant2Id",
+      "value": ""
+    },
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "authUrl",
+      "value": "{{baseUrl}}"
+    },
+    {
+      "key": "tournamentUrl",
+      "value": "{{baseUrl}}"
+    },
+    {
+      "key": "teamUrl",
+      "value": "{{baseUrl}}"
+    },
+    {
+      "key": "athleteUrl",
+      "value": "{{baseUrl}}"
+    },
+    {
+      "key": "matchUrl",
+      "value": "{{baseUrl}}"
+    },
+    {
+      "key": "resultUrl",
+      "value": "{{baseUrl}}"
+    },
+    {
+      "key": "notificationUrl",
+      "value": "{{baseUrl}}"
+    },
+    {
+      "key": "pastMatchTime",
+      "value": ""
+    },
+    {
+      "key": "dob",
+      "value": ""
+    },
+    {
+      "key": "orgToken",
+      "value": ""
+    },
+    {
+      "key": "refToken",
+      "value": ""
+    },
+    {
+      "key": "athlete1Id",
+      "value": ""
+    },
+    {
+      "key": "athlete2Id",
+      "value": ""
+    },
+    {
+      "key": "testMatchId",
+      "value": ""
+    },
+    {
+      "key": "testResultId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "0. [Vận hành & Service Registry] Eureka, LoadBalancer, Actuator Health & X-Request-Id",
+      "item": [
+        {
+          "name": "TC01.1 - Xem danh sách tất cả Microservices đã đăng ký trên Eureka",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const apps = pm.response.json().applications.application;",
+                  "const appNames = apps.map(a => a.name);",
+                  "pm.test('All required microservices are registered in Eureka', function () {",
+                  "    pm.expect(appNames).to.include('API-GATEWAY');",
+                  "    pm.expect(appNames).to.include('AUTH-SERVICE');",
+                  "    pm.expect(appNames).to.include('TOURNAMENT-SERVICE');",
+                  "    pm.expect(appNames).to.include('MATCH-SERVICE');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaUrl}}/eureka/apps",
+              "host": [
+                "{{eurekaUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC01.2 - Kiểm tra các instance của TOURNAMENT-SERVICE trên Eureka",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const app = pm.response.json().application;",
+                  "const instances = Array.isArray(app.instance) ? app.instance : [app.instance];",
+                  "pm.test('TOURNAMENT-SERVICE has at least 2 UP instances', function () {",
+                  "    pm.expect(instances.length).to.be.at.least(2);",
+                  "    instances.forEach(inst => pm.expect(inst.status).to.eql('UP'));",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{eurekaUrl}}/eureka/apps/TOURNAMENT-SERVICE",
+              "host": [
+                "{{eurekaUrl}}"
+              ],
+              "path": [
+                "eureka",
+                "apps",
+                "TOURNAMENT-SERVICE"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC02.1 - Kiểm tra trực tiếp Instance Info của Tournament Service 1 (Port 8081)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Instance 1 port is 8081', function () {",
+                  "    pm.expect(String(json.instancePort)).to.eql('8081');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{tournamentInstance1Url}}/api/v1/instance-info",
+              "host": [
+                "{{tournamentInstance1Url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instance-info"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC02.2 - Kiểm tra trực tiếp Instance Info của Tournament Service 2 (Port 8091)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Instance 2 port is 8091', function () {",
+                  "    pm.expect(String(json.instancePort)).to.eql('8091');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{tournamentInstance2Url}}/api/v1/instance-info",
+              "host": [
+                "{{tournamentInstance2Url}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "instance-info"
+              ]
+            }
+          }
+        },
+        {
+          "name": "TC03.1 - Consumer (Match Service) gọi Provider (Tournament Service) qua Service ID & LoadBalancer",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Status code is 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const json = pm.response.json();",
+                  "pm.test('Returned providerInstance via Discovery Client', function () {",
+                  "    pm.expect(json.providerInstance).to.be.an('object');",
+                  "    pm.expect(String(json.providerInstance.instancePort)).to.be.oneOf(['8081', '8091']);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{matchServiceUrl}}/api/v1/matches/discovery/tournament-instance",
+              "host": [
+                "{{matchServiceUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matches",
+                "discovery",
+                "tournament-instance"
+              ]
+            }
+          }
+        },
+        {
+          "name": "OP-01 - Kiểm tra Actuator Health tại API Gateway (:8080 -> UP, ẩn chi tiết)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Gateway /actuator/health trả 200 UP và không lộ components', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    const body = pm.response.json();",
+                  "    pm.expect(body.status).to.eql('UP');",
+                  "    pm.expect(body).to.not.have.property('components');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "health"
+              ]
+            }
+          }
+        },
+        {
+          "name": "OP-02 - Kiểm tra chặn /actuator/env (Không lộ biến môi trường nhạy cảm)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('/actuator/env bị chặn (401/403/404)', function () {",
+                  "    pm.expect([401, 403, 404]).to.include(pm.response.code);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/actuator/env",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "actuator",
+                "env"
+              ]
+            }
+          }
+        },
+        {
+          "name": "OP-03 - Kiểm tra tương quan mã truy vết X-Request-Id xuyên Gateway -> Service",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Phản hồi giữ nguyên header X-Request-Id=kt2-trace-demo-001', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.headers.get('X-Request-Id')).to.eql('kt2-trace-demo-001');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Request-Id",
+                "value": "kt2-trace-demo-001"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/v1/sports",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sports"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "1. [Auth] Đăng nhập Organizer, Team Manager, Referee",
+      "item": [
+        {
+          "name": "1.1 Login Organizer (organizer1)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "const tag = Date.now().toString().slice(-7);",
+                  "pm.collectionVariables.set('runTag', tag);",
+                  "const now = new Date();",
+                  "const pad = (n) => String(n).padStart(2, '0');",
+                  "const fmt = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;",
+                  "const fmtDt = (d) => `${fmt(d)}T${pad(d.getHours())}:${pad(d.getMinutes())}:00`;",
+                  "const addDays = (d, n) => new Date(d.getTime() + n * 86400000);",
+                  "const todayStr = fmt(now);",
+                  "pm.collectionVariables.set('regStart', fmt(addDays(now, -5)));",
+                  "pm.collectionVariables.set('pastStart', fmt(addDays(now, -3)));",
+                  "pm.collectionVariables.set('regEnd', todayStr);",
+                  "pm.collectionVariables.set('tourStart', todayStr);",
+                  "pm.collectionVariables.set('tourEnd', fmt(addDays(now, 20)));",
+                  "pm.collectionVariables.set('pastMatchTime', fmtDt(new Date(now.getTime() - 24 * 3600000)));",
+                  "pm.sendRequest(pm.collectionVariables.replaceIn('{{matchUrl}}/api/v1/matches'), function (err, res) {",
+                  "    if (err || !res) return;",
+                  "    try {",
+                  "        const body = res.json();",
+                  "        const list = Array.isArray(body) ? body : (body.content || []);",
+                  "        const toMs = (v) => Array.isArray(v) ? new Date(v[0], v[1]-1, v[2], v[3]||0, v[4]||0).getTime() : new Date(v).getTime();",
+                  "        const busyTimes = list.filter((m) => m.matchTime && (!m.refereeUsername || m.refereeUsername === 'referee1')).map((m) => toMs(m.matchTime));",
+                  "        for (let minsAgo = 60; minsAgo <= 68 * 60; minsAgo += 30) {",
+                  "            const cand = new Date(now.getTime() - minsAgo * 60000);",
+                  "            cand.setSeconds(0, 0);",
+                  "            const candMs = cand.getTime();",
+                  "            if (busyTimes.every((b) => Math.abs(candMs - b) >= 2.5 * 3600 * 1000)) {",
+                  "                pm.collectionVariables.set('pastMatchTime', fmtDt(cand));",
+                  "                return;",
+                  "            }",
+                  "        }",
+                  "    } catch (_) {}",
+                  "});",
+                  "pm.collectionVariables.set('dob', fmt(addDays(now, -21 * 365)));",
+                  "pm.collectionVariables.set('cccd1', '0796' + tag + '1');",
+                  "pm.collectionVariables.set('cccd2', '0796' + tag + '2');"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login organizer1 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('orgToken', pm.response.json().accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"organizer1\",\n  \"password\": \"organizer123\"\n}"
+            },
+            "url": {
+              "raw": "{{authUrl}}/api/v1/auth/login",
+              "host": [
+                "{{authUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.2 Login Team Manager (manager1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login manager1 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('mgrToken', pm.response.json().accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"manager1\",\n  \"password\": \"manager123\"\n}"
+            },
+            "url": {
+              "raw": "{{authUrl}}/api/v1/auth/login",
+              "host": [
+                "{{authUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        },
+        {
+          "name": "1.3 Login Referee (referee1)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Login referee1 200 OK', function () { pm.response.to.have.status(200); });",
+                  "pm.collectionVariables.set('refToken', pm.response.json().accessToken);"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"username\": \"referee1\",\n  \"password\": \"referee123\"\n}"
+            },
+            "url": {
+              "raw": "{{authUrl}}/api/v1/auth/login",
+              "host": [
+                "{{authUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "auth",
+                "login"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. [Setup Động] Tạo Giải đấu, Nội dung, VĐV, Đội tuyển & Đăng ký tham gia",
+      "item": [
+        {
+          "name": "2.1 Lấy danh sách Môn thể thao (TEAM)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Sports 200 OK', function () { pm.response.to.have.status(200); });",
+                  "const resBody = pm.response.json();",
+                  "const arr = Array.isArray(resBody) ? resBody : (resBody.content || []);",
+                  "const sp = arr.find((s) => s.sportType === 'TEAM') || arr[0];",
+                  "pm.expect(sp && sp.id).to.be.a('number');",
+                  "pm.collectionVariables.set('sportId', String(sp.id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{tournamentUrl}}/api/v1/sports",
+              "host": [
+                "{{tournamentUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "sports"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.2 Tạo Giải đấu (Dynamic Dates)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tournament created 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('tournamentId', String(pm.response.json().id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TH6 Integration Cup {{runTag}}\",\n  \"description\": \"Tích hợp liên dịch vụ TH6\",\n  \"startDate\": \"{{tourStart}}\",\n  \"endDate\": \"{{tourEnd}}\",\n  \"location\": \"SVĐ Mỹ Đình\",\n  \"registrationStartDate\": \"{{regStart}}\",\n  \"registrationEndDate\": \"{{regEnd}}\",\n  \"status\": \"OPEN_REGISTRATION\"\n}"
+            },
+            "url": {
+              "raw": "{{tournamentUrl}}/api/v1/tournaments",
+              "host": [
+                "{{tournamentUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tournaments"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.3 Tạo Nội dung thi đấu",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Competition created 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('competitionId', String(pm.response.json().id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": {{tournamentId}},\n  \"sportId\": {{sportId}},\n  \"name\": \"Bóng đá Nam TH6 {{runTag}}\",\n  \"competitionName\": \"Bóng đá Nam TH6 {{runTag}}\",\n  \"status\": \"OPEN_REGISTRATION\"\n}"
+            },
+            "url": {
+              "raw": "{{tournamentUrl}}/api/v1/competitions",
+              "host": [
+                "{{tournamentUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "competitions"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.4 Cấu hình Điều lệ (Rule)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Rule updated 200', function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"maxParticipants\": 16,\n  \"minTeamMembers\": 1,\n  \"maxTeamMembers\": 22,\n  \"scoringMethod\": \"POINTS\"\n}"
+            },
+            "url": {
+              "raw": "{{tournamentUrl}}/api/v1/competitions/{{competitionId}}/rule",
+              "host": [
+                "{{tournamentUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "competitions",
+                "{{competitionId}}",
+                "rule"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.5 Cấu hình Thể thức (ROUND_ROBIN)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Format updated 200', function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"formatType\": \"ROUND_ROBIN\",\n  \"numberOfGroups\": 1,\n  \"qualifyingSpotsPerGroup\": 2\n}"
+            },
+            "url": {
+              "raw": "{{tournamentUrl}}/api/v1/competitions/{{competitionId}}/format",
+              "host": [
+                "{{tournamentUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "competitions",
+                "{{competitionId}}",
+                "format"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.6 Tạo VĐV 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Athlete 1 created 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('athlete1Id', String(pm.response.json().id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{mgrToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"TH6 Athlete 1 {{runTag}}\",\n  \"dateOfBirth\": \"{{dob}}\",\n  \"gender\": \"MALE\",\n  \"identityCardNumber\": \"{{cccd1}}\",\n  \"phone\": \"0903331111\",\n  \"email\": \"th6_a1_{{runTag}}@example.com\",\n  \"nationality\": \"Vietnam\",\n  \"healthStatus\": \"QUALIFIED\"\n}"
+            },
+            "url": {
+              "raw": "{{athleteUrl}}/api/v1/athletes",
+              "host": [
+                "{{athleteUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "athletes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.7 Tạo VĐV 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Athlete 2 created 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('athlete2Id', String(pm.response.json().id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{mgrToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"TH6 Athlete 2 {{runTag}}\",\n  \"dateOfBirth\": \"{{dob}}\",\n  \"gender\": \"MALE\",\n  \"identityCardNumber\": \"{{cccd2}}\",\n  \"phone\": \"0903332222\",\n  \"email\": \"th6_a2_{{runTag}}@example.com\",\n  \"nationality\": \"Vietnam\",\n  \"healthStatus\": \"QUALIFIED\"\n}"
+            },
+            "url": {
+              "raw": "{{athleteUrl}}/api/v1/athletes",
+              "host": [
+                "{{athleteUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "athletes"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.8 Tạo Đội 1 & Thêm VĐV 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Team 1 created 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('team1Id', String(pm.response.json().id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{mgrToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TH6 Đội Alpha {{runTag}}\",\n  \"shortName\": \"ALP\",\n  \"managerName\": \"HLV Alpha\",\n  \"contactPhone\": \"0903331111\",\n  \"contactEmail\": \"alpha_{{runTag}}@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{teamUrl}}/api/v1/teams",
+              "host": [
+                "{{teamUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teams"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.9 Gắn VĐV 1 vào Đội 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Member 1 added', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{mgrToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"athleteId\": {{athlete1Id}},\n  \"athleteName\": \"TH6 Athlete 1 {{runTag}}\",\n  \"jerseyNumber\": 7,\n  \"position\": \"Forward\"\n}"
+            },
+            "url": {
+              "raw": "{{teamUrl}}/api/v1/teams/{{team1Id}}/members",
+              "host": [
+                "{{teamUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teams",
+                "{{team1Id}}",
+                "members"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.10 Tạo Đội 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Team 2 created 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('team2Id', String(pm.response.json().id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{mgrToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"TH6 Đội Beta {{runTag}}\",\n  \"shortName\": \"BET\",\n  \"managerName\": \"HLV Beta\",\n  \"contactPhone\": \"0903332222\",\n  \"contactEmail\": \"beta_{{runTag}}@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{teamUrl}}/api/v1/teams",
+              "host": [
+                "{{teamUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teams"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.11 Gắn VĐV 2 vào Đội 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Member 2 added', function () { pm.expect(pm.response.code).to.be.oneOf([200, 201]); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{mgrToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"athleteId\": {{athlete2Id}},\n  \"athleteName\": \"TH6 Athlete 2 {{runTag}}\",\n  \"jerseyNumber\": 10,\n  \"position\": \"Midfielder\"\n}"
+            },
+            "url": {
+              "raw": "{{teamUrl}}/api/v1/teams/{{team2Id}}/members",
+              "host": [
+                "{{teamUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "teams",
+                "{{team2Id}}",
+                "members"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.12 Đăng ký Đội 1 vào Nội dung",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Reg 1 created 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('reg1Id', String(pm.response.json().id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{mgrToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"competitionId\": {{competitionId}},\n  \"participantType\": \"TEAM\",\n  \"participantReferenceId\": {{team1Id}},\n  \"participantName\": \"TH6 Đội Alpha {{runTag}}\"\n}"
+            },
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/registrations",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "registrations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.13 Organizer Duyệt Đội 1",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Reg 1 approved 200', function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/registrations/{{reg1Id}}/approve",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "registrations",
+                "{{reg1Id}}",
+                "approve"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.14 Đăng ký Đội 2 vào Nội dung",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Reg 2 created 201', function () { pm.response.to.have.status(201); });",
+                  "pm.collectionVariables.set('reg2Id', String(pm.response.json().id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{mgrToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"competitionId\": {{competitionId}},\n  \"participantType\": \"TEAM\",\n  \"participantReferenceId\": {{team2Id}},\n  \"participantName\": \"TH6 Đội Beta {{runTag}}\"\n}"
+            },
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/registrations",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "registrations"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.15 Organizer Duyệt Đội 2",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Reg 2 approved 200', function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/registrations/{{reg2Id}}/approve",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "registrations",
+                "{{reg2Id}}",
+                "approve"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.16 Lấy danh sách Participants đã duyệt",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Participants loaded 200', function () { pm.response.to.have.status(200); });",
+                  "const arr = pm.response.json();",
+                  "pm.expect(arr.length).to.be.at.least(2);",
+                  "pm.collectionVariables.set('participant1Id', String(arr[0].id));",
+                  "pm.collectionVariables.set('participant2Id', String(arr[1].id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/participants/competition/{{competitionId}}",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "participants",
+                "competition",
+                "{{competitionId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "2.17 Organizer mở Giải đấu (PATCH startDate={{pastStart}}, ONGOING)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tournament switched to ONGOING 200', function () { pm.response.to.have.status(200); });"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"registrationEndDate\": \"{{pastStart}}\",\n  \"startDate\": \"{{pastStart}}\",\n  \"status\": \"ONGOING\"\n}"
+            },
+            "url": {
+              "raw": "{{tournamentUrl}}/api/v1/tournaments/{{tournamentId}}",
+              "host": [
+                "{{tournamentUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tournaments",
+                "{{tournamentId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. [Tích hợp Đồng bộ & Bảo mật]",
+      "item": [
+        {
+          "name": "3.1 [S2S Thành công] Match Service gọi Tournament Service tạo Match (201 Created)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tạo trận đấu thành công qua tích hợp liên dịch vụ (201 Created)', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "const res = pm.response.json();",
+                  "pm.expect(res.id).to.be.a('number');",
+                  "pm.expect(res.status).to.eql('SCHEDULED');",
+                  "pm.collectionVariables.set('testMatchId', String(res.id));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": {{tournamentId}},\n  \"competitionId\": {{competitionId}},\n  \"round\": \"Chung kết - TH6 {{runTag}}\",\n  \"participant1Id\": {{participant1Id}},\n  \"participant2Id\": {{participant2Id}},\n  \"location\": \"SVĐ Mỹ Đình - {{runTag}}\",\n  \"matchTime\": \"{{pastMatchTime}}\",\n  \"refereeUsername\": \"referee1\",\n  \"status\": \"SCHEDULED\"\n}"
+            },
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/matches",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matches"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.2 [Xử lý Lỗi 400] Tạo Match với Tournament không tồn tại (ID 999999)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Tạo trận với Tournament không tồn tại trả về 400 Bad Request', function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": 999999,\n  \"competitionId\": {{competitionId}},\n  \"round\": \"Vòng Lỗi\",\n  \"participant1Id\": {{participant1Id}},\n  \"participant2Id\": {{participant2Id}},\n  \"matchTime\": \"{{pastMatchTime}}\",\n  \"refereeUsername\": \"referee1\"\n}"
+            },
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/matches",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matches"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.3 [Bảo mật 401] Gọi API Match Service không có Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Gọi API bảo vệ không có Token bị từ chối với 401', function () {",
+                  "    pm.response.to.have.status(401);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": {{tournamentId}},\n  \"round\": \"Không token\"\n}"
+            },
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/matches",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matches"
+              ]
+            }
+          }
+        },
+        {
+          "name": "3.4 [Bảo mật 403] Organizer không được đặt trực tiếp Match sang FINISHED qua PUT",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Organizer PUT /matches/{id} với status FINISHED bị chặn 403', function () {",
+                  "    pm.response.to.have.status(403);",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"tournamentId\": {{tournamentId}},\n  \"competitionId\": {{competitionId}},\n  \"round\": \"Chung kết - TH6 {{runTag}}\",\n  \"participant1Id\": {{participant1Id}},\n  \"participant2Id\": {{participant2Id}},\n  \"location\": \"SVĐ Mỹ Đình\",\n  \"matchTime\": \"{{pastMatchTime}}\",\n  \"refereeUsername\": \"referee1\",\n  \"status\": \"FINISHED\"\n}"
+            },
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/matches/{{testMatchId}}",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matches",
+                "{{testMatchId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. [Tích hợp Luồng Trận đấu & Bất đồng bộ RabbitMQ]",
+      "item": [
+        {
+          "name": "4.1 Referee bắt đầu trận (PATCH ONGOING -> 200 OK)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Referee PATCH ONGOING thành công (200)', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().status).to.eql('ONGOING');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{refToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status\": \"ONGOING\"\n}"
+            },
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/matches/{{testMatchId}}",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matches",
+                "{{testMatchId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.2 Referee nhập kết quả trận đấu (POST /results -> 201 Created)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Referee POST /results thành công (201)', function () {",
+                  "    pm.response.to.have.status(201);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "const rid = (json.result && json.result.id) ? json.result.id : json.id;",
+                  "pm.expect(rid).to.be.a('number');",
+                  "pm.collectionVariables.set('testResultId', String(rid));"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer {{refToken}}"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"matchId\": {{testMatchId}},\n  \"scoreParticipant1\": 3,\n  \"scoreParticipant2\": 1,\n  \"notes\": \"TH6 RabbitMQ Integration Match\"\n}"
+            },
+            "url": {
+              "raw": "{{resultUrl}}/api/v1/results",
+              "host": [
+                "{{resultUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "results"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.3 Organizer xác nhận kết quả (PUT /results/{id}/confirm -> kích hoạt FINISHED + RabbitMQ)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Organizer confirm result trả về 200 hoặc 202', function () {",
+                  "    pm.expect(pm.response.code).to.be.oneOf([200, 202]);",
+                  "});",
+                  "const json = pm.response.json();",
+                  "if (json.result) {",
+                  "    pm.expect(json.result.status).to.eql('CONFIRMED');",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{resultUrl}}/api/v1/results/{{testResultId}}/confirm",
+              "host": [
+                "{{resultUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "results",
+                "{{testResultId}}",
+                "confirm"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.4 Kiểm tra Match đã chuyển FINISHED (GET /matches/{id})",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Match status phải là FINISHED', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "    pm.expect(pm.response.json().status).to.eql('FINISHED');",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{matchUrl}}/api/v1/matches/{{testMatchId}}",
+              "host": [
+                "{{matchUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "matches",
+                "{{testMatchId}}"
+              ]
+            }
+          }
+        },
+        {
+          "name": "4.5 Chờ 2.5s & Kiểm chứng Notification Service nhận Event MATCH_FINISHED qua RabbitMQ",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "exec": [
+                  "// Cho RabbitMQ consumer (notification-service) thời gian xử lý bất đồng bộ",
+                  "setTimeout(function () {}, 2500);"
+                ],
+                "type": "text/javascript"
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "pm.test('Notification Service trả về danh sách 200 OK', function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "pm.test('Tồn tại thông báo type=MATCH_FINISHED có referenceId == testMatchId từ RabbitMQ', function () {",
+                  "    const resBody = pm.response.json();",
+                  "    const list = Array.isArray(resBody) ? resBody : (resBody.content || []);",
+                  "    const targetId = Number(pm.collectionVariables.get('testMatchId'));",
+                  "    const found = list.find((n) => n.type === 'MATCH_FINISHED' && Number(n.referenceId) === targetId);",
+                  "    pm.expect(found, 'Must find MATCH_FINISHED notification for matchId=' + targetId).to.not.be.undefined;",
+                  "});"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{notificationUrl}}/api/v1/notifications",
+              "host": [
+                "{{notificationUrl}}"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "notifications"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

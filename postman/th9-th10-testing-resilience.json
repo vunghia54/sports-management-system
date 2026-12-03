@@ -1,0 +1,897 @@
+{
+  "info": {
+    "name": "VN Sports SOA - TH9-TH10 Service Testing, Monitoring & Communication Management",
+    "description": "Bo kiem thu toan dien TH9-TH10 (>=26 test cases: API, Business, Integration, Negative, Idempotency, Correlation ID, Actuator Probes/Metrics & Resilience).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "matchDirectUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "tournamentDirectUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "orgToken",
+      "value": ""
+    },
+    {
+      "key": "adminToken",
+      "value": ""
+    },
+    {
+      "key": "runTag",
+      "value": ""
+    },
+    {
+      "key": "createdMatchId",
+      "value": ""
+    },
+    {
+      "key": "idemKey",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01. Setup & API Testing (TC-API-01..06)",
+      "item": [
+        {
+          "name": "TC-API-01: Login Organizer (JWT Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/auth/login",
+              "host": [
+                "{{gatewayUrl}}/api/v1/auth/login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"organizer1\", \"password\": \"organizer123\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Tra ve accessToken va ROLE_ORGANIZER', () => { pm.expect(j.accessToken).to.be.a('string').and.not.empty; pm.expect(j.role).to.eql('ROLE_ORGANIZER'); });",
+                  "pm.collectionVariables.set('orgToken', j.accessToken);",
+                  "const tag = Date.now().toString().slice(-6);",
+                  "pm.collectionVariables.set('runTag', tag);",
+                  "pm.collectionVariables.set('idemKey', 'th9-idem-' + tag);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-API-02: Login Admin (JWT Token)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/auth/login",
+              "host": [
+                "{{gatewayUrl}}/api/v1/auth/login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"username\": \"admin\", \"password\": \"admin123\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('adminToken', j.accessToken);",
+                  "pm.test('Role ADMIN', () => pm.expect(j.role).to.eql('ROLE_ADMIN'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-API-03: GET Tournaments Paged",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/tournaments?page=0&size=10",
+              "host": [
+                "{{gatewayUrl}}/api/v1/tournaments?page=0&size=10"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Co du lieu giai dau mau (>=5)', () => pm.expect(j.totalElements).to.be.at.least(5));",
+                  "pm.test('Co header X-Correlation-Id va X-Request-Id', () => { pm.expect(pm.response.headers.get('X-Correlation-Id')).to.be.a('string').and.not.empty; pm.expect(pm.response.headers.get('X-Request-Id')).to.be.a('string').and.not.empty; });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-API-04: GET Tournament By ID (#1) + X-Instance-Id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/tournaments/1",
+              "host": [
+                "{{gatewayUrl}}/api/v1/tournaments/1"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Giai dau #1 hop le', () => pm.expect(j.id).to.eql(1));",
+                  "pm.test('Co header X-Instance-Id', () => pm.expect(pm.response.headers.get('X-Instance-Id')).to.include('tournament-service'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-API-05: GET Matches List",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Danh sach tran dau >= 20', () => pm.expect(pm.response.json().length).to.be.at.least(20));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-API-06: GET Gateway Discovered Routes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/gateway/routes",
+              "host": [
+                "{{gatewayUrl}}/api/v1/gateway/routes"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Eureka da kham pha TOURNAMENT-SERVICE 2 instances', () => pm.expect(j.discoveredServicesInEureka['TOURNAMENT-SERVICE'].length).to.eql(2));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "02. Monitoring, Probes & Correlation ID (TC-MON-01..06)",
+      "item": [
+        {
+          "name": "TC-MON-01: Actuator Health & Liveness (match-service)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{matchDirectUrl}}/actuator/health/liveness",
+              "host": [
+                "{{matchDirectUrl}}/actuator/health/liveness"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Liveness HTTP 200 UP', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('UP'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-MON-02: Actuator Readiness (DB + RabbitMQ)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{matchDirectUrl}}/actuator/health/readiness",
+              "host": [
+                "{{matchDirectUrl}}/actuator/health/readiness"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Readiness HTTP 200 UP', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().status).to.eql('UP'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-MON-03: Actuator Info (TH9-TH10 stage metadata)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{matchDirectUrl}}/actuator/info",
+              "host": [
+                "{{matchDirectUrl}}/actuator/info"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Info HTTP 200', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Stage TH9-TH10', () => pm.expect(j.app.stage).to.eql('TH9-TH10'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-MON-04: Actuator Metrics (http.server.requests & resilience4j)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{matchDirectUrl}}/actuator/metrics",
+              "host": [
+                "{{matchDirectUrl}}/actuator/metrics"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Metrics HTTP 200', () => pm.response.to.have.status(200));",
+                  "const names = pm.response.json().names;",
+                  "pm.test('Co metric http.server.requests va resilience4j.circuitbreaker.state', () => { pm.expect(names).to.include('http.server.requests'); pm.expect(names).to.include('resilience4j.circuitbreaker.state'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-MON-05: Security - /actuator/env MUST be blocked",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{matchDirectUrl}}/actuator/env",
+              "host": [
+                "{{matchDirectUrl}}/actuator/env"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('/actuator/env bi chan an toan (401/403/404)', () => pm.expect([401, 403, 404]).to.include(pm.response.code));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-MON-06: Correlation ID Propagation (Gateway -> Match -> Tournament)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "X-Correlation-Id",
+                "value": "th9-newman-corr-001"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches/discovery/tournament-instance",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches/discovery/tournament-instance"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Giu nguyen X-Correlation-Id', () => pm.expect(pm.response.headers.get('X-Correlation-Id')).to.eql('th9-newman-corr-001'));",
+                  "pm.test('Giu nguyen X-Request-Id', () => pm.expect(pm.response.headers.get('X-Request-Id')).to.eql('th9-newman-corr-001'));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "03. Business, Integration & Idempotency (TC-BUS/INT/IDEM)",
+      "item": [
+        {
+          "name": "TC-INT-01: Service Discovery Live Check + CircuitBreaker CLOSED",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches/discovery/tournament-instance",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches/discovery/tournament-instance"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('CircuitBreaker CLOSED va fallbackUsed=false', () => { pm.expect(j.circuitBreakerState).to.eql('CLOSED'); pm.expect(j.fallbackUsed).to.eql(false); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-INT-02: Resilience Telemetry Status Endpoint",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches/resilience/status",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches/resilience/status"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('CircuitBreaker tournamentService dang CLOSED', () => { pm.expect(j.circuitBreakerName).to.eql('tournamentService'); pm.expect(j.state).to.eql('CLOSED'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-INT-03: Safe Fallback Read Endpoint (LIVE mode)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches/discovery/tournament-instance/safe",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches/discovery/tournament-instance/safe"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Status LIVE khi Provider song', () => { pm.expect(j.status).to.eql('LIVE'); pm.expect(j.fallbackUsed).to.eql(false); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-BUS-01: Create Match via Gateway with Idempotency-Key (1st Call -> CREATED)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idemKey}}"
+              },
+              {
+                "key": "X-Correlation-Id",
+                "value": "th9-create-match-{{runTag}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tournamentId\": 1, \"competitionId\": 1, \"round\": \"Vong TH9 {{runTag}}\", \"participant1Id\": 1, \"participant2Id\": 2, \"matchTime\": \"2026-12-18T19:30:00\", \"location\": \"SVD TH9 {{runTag}}\", \"refereeUsername\": \"referee1\", \"referee\": \"Trong tai TH9\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 201 Created', () => pm.response.to.have.status(201));",
+                  "const j = pm.response.json();",
+                  "pm.collectionVariables.set('createdMatchId', j.id);",
+                  "pm.test('X-Idempotency-Status = CREATED', () => pm.expect(pm.response.headers.get('X-Idempotency-Status')).to.eql('CREATED'));",
+                  "pm.test('Match status ban dau la SCHEDULED', () => pm.expect(j.status).to.eql('SCHEDULED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-IDEM-01: Duplicate Match POST Same Idempotency-Key + Same Payload -> REPLAYED",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idemKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tournamentId\": 1, \"competitionId\": 1, \"round\": \"Vong TH9 {{runTag}}\", \"participant1Id\": 1, \"participant2Id\": 2, \"matchTime\": \"2026-12-18T19:30:00\", \"location\": \"SVD TH9 {{runTag}}\", \"refereeUsername\": \"referee1\", \"referee\": \"Trong tai TH9\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK (REPLAYED)', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('X-Idempotency-Status = REPLAYED', () => pm.expect(pm.response.headers.get('X-Idempotency-Status')).to.eql('REPLAYED'));",
+                  "pm.test('Tra ve dung ID tran cu (khong tao trung)', () => pm.expect(String(j.id)).to.eql(String(pm.collectionVariables.get('createdMatchId'))));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-IDEM-02: Reuse Same Idempotency-Key with DIFFERENT Payload -> 409 Conflict",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              },
+              {
+                "key": "Idempotency-Key",
+                "value": "{{idemKey}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tournamentId\": 1, \"competitionId\": 1, \"round\": \"Vong TH9 KHAC PAYLOAD\", \"participant1Id\": 1, \"participant2Id\": 2, \"matchTime\": \"2026-12-18T19:30:00\", \"location\": \"SVD Hang Day\", \"refereeUsername\": \"referee1\", \"referee\": \"Trong tai TH9\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409 Conflict', () => pm.response.to.have.status(409));",
+                  "pm.test('Thong diep bao trung khoa khac payload', () => pm.expect(pm.response.json().message).to.include('Idempotency-Key'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-BUS-02: Schedule Conflict Detection (Same Time & Venue -> 409)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tournamentId\": 1, \"competitionId\": 1, \"round\": \"Vong Trung Lich\", \"participant1Id\": 3, \"participant2Id\": 4, \"matchTime\": \"2026-12-18T20:00:00\", \"location\": \"SVD TH9 {{runTag}}\", \"refereeUsername\": \"referee1\", \"referee\": \"Trong tai TH9\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 409 Conflict (trung lich 120 phut)', () => pm.response.to.have.status(409));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-BUS-03: Block Direct Status FINISHED Bypass (PUT /matches/{id} -> 403)",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches/{{createdMatchId}}",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches/{{createdMatchId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tournamentId\": 1, \"competitionId\": 1, \"round\": \"Vong TH9 {{runTag}}\", \"participant1Id\": 1, \"participant2Id\": 2, \"matchTime\": \"2026-12-18T19:30:00\", \"location\": \"SVD TH9 {{runTag}}\", \"status\": \"FINISHED\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Cam ep thang FINISHED (HTTP 403)', () => pm.response.to.have.status(403));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-BUS-04: Query Created Match By ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches/{{createdMatchId}}",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches/{{createdMatchId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "pm.test('Van o trang thai SCHEDULED (khong bi ghi sai)', () => pm.expect(pm.response.json().status).to.eql('SCHEDULED'));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-BUS-05: Composite Tournament Dashboard (Multi-Service Aggregation)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/tournaments/1/dashboard",
+              "host": [
+                "{{gatewayUrl}}/api/v1/tournaments/1/dashboard"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 200 OK', () => pm.response.to.have.status(200));",
+                  "const j = pm.response.json();",
+                  "pm.test('Tong hop du tournament, competitions, matches, rankingsCount', () => { pm.expect(j.tournament.id).to.eql(1); pm.expect(j.totalMatches).to.be.above(0); });"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "04. Negative & Error-Mapping Testing (TC-NEG-01..05)",
+      "item": [
+        {
+          "name": "TC-NEG-01: Provider 404 -> Consumer Maps Cleanly to 400 Bad Request",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tournamentId\": 999999, \"competitionId\": 1, \"round\": \"Vong Loi 404\", \"participant1Id\": 1, \"participant2Id\": 2, \"matchTime\": \"2026-12-18T19:00:00\", \"location\": \"San Test\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400 Bad Request', () => pm.response.to.have.status(400));",
+                  "pm.test('Khong lo stack trace, thong diep ro nghia', () => { const j = pm.response.json(); pm.expect(j.message).to.include('999999'); pm.expect(JSON.stringify(j)).to.not.include('java.lang'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-NEG-02: Verify 404 Business Error Did NOT Trip Circuit Breaker",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches/resilience/status",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches/resilience/status"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('CircuitBreaker van CLOSED sau loi 404', () => { pm.response.to.have.status(200); pm.expect(pm.response.json().state).to.eql('CLOSED'); });"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-NEG-03: Validation Error (Missing Required Fields -> 400)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{orgToken}}"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tournamentId\": 1}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 400 Validation Failed', () => pm.response.to.have.status(400));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-NEG-04: Unauthenticated Write Request -> 401 Unauthorized",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\"tournamentId\": 1, \"competitionId\": 1, \"round\": \"NoAuth\", \"participant1Id\": 1, \"participant2Id\": 2, \"matchTime\": \"2026-12-19T19:00:00\", \"location\": \"San\"}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 401 Unauthorized', () => pm.response.to.have.status(401));"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "TC-NEG-05: Cleanup Temporary Test Match (DELETE -> 204)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{adminToken}}"
+              }
+            ],
+            "url": {
+              "raw": "{{gatewayUrl}}/api/v1/matches/{{createdMatchId}}",
+              "host": [
+                "{{gatewayUrl}}/api/v1/matches/{{createdMatchId}}"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('HTTP 204 No Content', () => pm.response.to.have.status(204));"
+                ]
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

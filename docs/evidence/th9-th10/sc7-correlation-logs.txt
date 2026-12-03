@@ -1,0 +1,12 @@
+﻿
+match-service-1  | 2026-11-28T19:33:45.979+07:00  INFO 1 --- [match-service] [nio-8082-exec-7] 
+[th9-corr-193343]c.s.m.match.config.RequestIdFilter       : [API_TRACE] method=GET 
+uri=/api/v1/matches/discovery/tournament-instance status=200 durationMs=10
+api-gateway-1    | 2026-11-28T19:33:45.980+07:00  INFO 1 --- [api-gateway] [nio-8080-exec-4] 
+[th9-corr-193343]c.s.m.g.c.GatewayRoutingController       : Gateway routed GET 
+/api/v1/matches/discovery/tournament-instance -> match-service status=200 durationMs=36
+tournament-service-1  | 2026-11-28T19:33:45.976+07:00  INFO 1 --- [tournament-service] [nio-8081-exec-7] 
+[th9-corr-193343]c.s.m.tournament.config.RequestIdFilter  : [API_TRACE] method=GET uri=/api/v1/instance-info 
+status=200 durationMs=2
+
+

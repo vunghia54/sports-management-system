@@ -1,0 +1,11 @@
+﻿{
+    "matchId":  40,
+    "resultId":  38,
+    "startMatchStatus":  200,
+    "recordResultStatus":  201,
+    "confirmStatusWhileRankingDown":  202,
+    "resultDbRowWhileDown":  "38|40|CONFIRMED|FAILED|t|f|1",
+    "rankingRecoveredReadiness":  true,
+    "autoSyncedAfterRecovery":  true,
+    "resultDbRowAfterRecovery":  "38|40|CONFIRMED|SYNCED|t|t|2"
+}

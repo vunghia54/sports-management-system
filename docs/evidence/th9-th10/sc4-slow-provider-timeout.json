@@ -1,0 +1,9 @@
+﻿{
+    "injectedDelayMs":  5000,
+    "configuredReadTimeoutMs":  3000,
+    "status":  504,
+    "elapsedMs":  3016,
+    "body":  "",
+    "dbMatchesBefore":  21,
+    "dbMatchesAfter":  21
+}

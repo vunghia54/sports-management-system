@@ -1,0 +1,62 @@
+﻿{
+    "executedAt":  "2026-11-28T19:35:29.3811518+07:00",
+    "totalScenarios":  9,
+    "passed":  9,
+    "failed":  0,
+    "results":  [
+                    {
+                        "id":  "SC7-PROBES",
+                        "name":  "Actuator Liveness/Readiness/Info/Metrics + Env Blocked (11 ports)",
+                        "status":  "PASS",
+                        "detail":  "11/11 ports checked"
+                    },
+                    {
+                        "id":  "SC7-TRACE",
+                        "name":  "Correlation ID across 3 services (Gateway -\u003e Match -\u003e Tournament)",
+                        "status":  "PASS",
+                        "detail":  "corrId=th9-corr-193343 gw=True match=True tour=True"
+                    },
+                    {
+                        "id":  "SC7-PERF",
+                        "name":  "20-Request Latency \u0026 LoadBalancer Distribution",
+                        "status":  "PASS",
+                        "detail":  "min=29ms avg=32.05ms p95=37ms max=37ms"
+                    },
+                    {
+                        "id":  "SC1-SC5-IDEM",
+                        "name":  "Happy Path + Idempotency-Key (CREATED -\u003e REPLAYED -\u003e 409 Conflict)",
+                        "status":  "PASS",
+                        "detail":  "m1Id=40 m2Id=40 m3=409 dbDelta=1"
+                    },
+                    {
+                        "id":  "SC2-404",
+                        "name":  "Provider 404 -\u003e Consumer 400 \u0026 CircuitBreaker stays CLOSED",
+                        "status":  "PASS",
+                        "detail":  "http=400 cb=CLOSED ms=34"
+                    },
+                    {
+                        "id":  "SC4-SLOW",
+                        "name":  "Slow Provider (5000ms) aborted at ~3000ms timeout -\u003e HTTP 504 \u0026 0 dirty DB writes",
+                        "status":  "PASS",
+                        "detail":  "http=504 elapsed=3016ms dbDelta=0"
+                    },
+                    {
+                        "id":  "SC3B-RANK",
+                        "name":  "2nd Provider Down (ranking-service) -\u003e 202 Accepted (FAILED sync) + Auto-Recovered (SYNCED)",
+                        "status":  "PASS",
+                        "detail":  "confirmHttp=202 downRow=[38|40|CONFIRMED|FAILED|t|f|1] afterRow=[38|40|CONFIRMED|SYNCED|t|t|2]"
+                    },
+                    {
+                        "id":  "SC3A-CB",
+                        "name":  "Tournament x2 Down -\u003e CircuitBreaker OPEN True Fail-Fast (\u003c150ms) + Degraded Fallback",
+                        "status":  "PASS",
+                        "detail":  "cbState=OPEN notPermitted=4 failFastMs=15ms fallback=200 metricHttp=200"
+                    },
+                    {
+                        "id":  "SC6-REC",
+                        "name":  "Providers Restarted -\u003e Readiness UP \u0026 CircuitBreaker Auto-Recovered to CLOSED",
+                        "status":  "PASS",
+                        "detail":  "tourUp=True cbState=CLOSED lastHttp=200"
+                    }
+                ]
+}

@@ -1,0 +1,108 @@
+﻿{
+    "matchLiveness":  {
+                          "status":  "UP"
+                      },
+    "matchReadiness":  {
+                           "status":  "UP"
+                       },
+    "matchInfo":  {
+                      "app":  {
+                                  "name":  "match-service",
+                                  "version":  "1.0.0",
+                                  "description":  "Match Scheduling, Registration \u0026 Event Producer",
+                                  "stage":  "TH9-TH10"
+                              }
+                  },
+    "cbCallsMetric":  {
+                          "availableTags":  [
+                                                {
+                                                    "tag":  "application",
+                                                    "values":  [
+                                                                   "match-service"
+                                                               ]
+                                                },
+                                                {
+                                                    "tag":  "kind",
+                                                    "values":  [
+                                                                   "ignored",
+                                                                   "successful",
+                                                                   "failed"
+                                                               ]
+                                                },
+                                                {
+                                                    "tag":  "name",
+                                                    "values":  [
+                                                                   "tournamentService"
+                                                               ]
+                                                }
+                                            ],
+                          "baseUnit":  "seconds",
+                          "description":  "Total number of calls which failed but the exception was ignored",
+                          "measurements":  [
+                                               {
+                                                   "statistic":  "COUNT",
+                                                   "value":  92.0
+                                               },
+                                               {
+                                                   "statistic":  "TOTAL_TIME",
+                                                   "value":  7.426672441
+                                               },
+                                               {
+                                                   "statistic":  "MAX",
+                                                   "value":  0.032680684
+                                               }
+                                           ],
+                          "name":  "resilience4j.circuitbreaker.calls"
+                      },
+    "cbStateMetric":  {
+                          "availableTags":  [
+                                                {
+                                                    "tag":  "application",
+                                                    "values":  [
+                                                                   "match-service"
+                                                               ]
+                                                },
+                                                {
+                                                    "tag":  "name",
+                                                    "values":  [
+                                                                   "tournamentService"
+                                                               ]
+                                                },
+                                                {
+                                                    "tag":  "state",
+                                                    "values":  [
+                                                                   "closed",
+                                                                   "disabled",
+                                                                   "half_open",
+                                                                   "forced_open",
+                                                                   "open",
+                                                                   "metrics_only"
+                                                               ]
+                                                }
+                                            ],
+                          "description":  "The states of the circuit breaker",
+                          "measurements":  [
+                                               {
+                                                   "statistic":  "VALUE",
+                                                   "value":  1.0
+                                               }
+                                           ],
+                          "name":  "resilience4j.circuitbreaker.state"
+                      },
+    "gwInfo":  {
+                   "app":  {
+                               "name":  "api-gateway",
+                               "version":  "1.0.0",
+                               "description":  "API Gateway \u0026 Static SPA Entry Point",
+                               "stage":  "TH9-TH10"
+                           }
+               },
+    "tourInfo":  {
+                     "app":  {
+                                 "name":  "tournament-service",
+                                 "version":  "1.0.0",
+                                 "description":  "Tournament, Sport \u0026 Competition Provider",
+                                 "stage":  "TH9-TH10"
+                             }
+                 }
+}

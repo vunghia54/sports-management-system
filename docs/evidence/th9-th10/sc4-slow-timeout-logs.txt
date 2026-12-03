@@ -1,0 +1,20 @@
+﻿
+tournament-service-2-1  | 2026-11-28T19:33:49.103+07:00  WARN 1 --- [tournament-service] [nio-8091-exec-6] 
+[th9-sc4-slow-193343]c.s.m.t.controller.TournamentController  : [TEST_FAULT_INJECTION] [tournament-service:8091] 
+Delaying /api/v1/tournaments/1 by 5000ms
+match-service-1         | 2026-11-28T19:33:52.094+07:00  WARN 1 --- [match-service] [nio-8082-exec-3] 
+[th9-sc4-slow-193343]c.s.m.match.client.TournamentClient      : [TIMEOUT] Provider http://tournament-service timed out 
+loading tournamentId=1 (no retry on slow timeout): I/O error on GET request for 
+"http://tournament-service/api/v1/tournaments/1": Request cancelled
+match-service-1         | 2026-11-28T19:33:52.094+07:00  WARN 1 --- [match-service] [nio-8082-exec-3] 
+[th9-sc4-slow-193343]c.s.m.match.client.TournamentClient      : Provider http://tournament-service timeout while 
+loading tournamentId=1: I/O error on GET request for "http://tournament-service/api/v1/tournaments/1": Request 
+cancelled
+match-service-1         | 2026-11-28T19:33:52.095+07:00  WARN 1 --- [match-service] [nio-8082-exec-3] 
+[th9-sc4-slow-193343]c.s.m.exception.GlobalExceptionHandler   : HTTP 504 returned: Tournament Service 
+(TOURNAMENT-SERVICE) timed out while loading tournamentId=1
+match-service-1         | 2026-11-28T19:33:52.097+07:00  WARN 1 --- [match-service] [nio-8082-exec-3] 
+[th9-sc4-slow-193343]c.s.m.match.config.RequestIdFilter       : [SLOW_REQUEST] method=POST uri=/api/v1/matches 
+status=504 durationMs=3007
+
+

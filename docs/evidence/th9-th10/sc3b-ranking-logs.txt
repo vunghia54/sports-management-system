@@ -1,0 +1,8 @@
+﻿
+result-service-1  | 2026-11-28T19:34:08.271+07:00  WARN 1 --- [result-service] [nio-8087-exec-1] 
+[th9-sc3b-rankdown-193343]o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: ranking-service
+result-service-1  | 2026-11-28T19:34:08.298+07:00  INFO 1 --- [result-service] [nio-8087-exec-1] 
+[th9-sc3b-rankdown-193343]c.s.m.result.config.RequestIdFilter      : [API_TRACE] method=PUT 
+uri=/api/v1/results/38/confirm status=202 durationMs=817
+
+

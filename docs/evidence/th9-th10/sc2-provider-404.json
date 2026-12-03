@@ -1,0 +1,15 @@
+﻿{
+    "status":  400,
+    "durationMs":  34,
+    "body":  "",
+    "circuitBreakerAfter404":  {
+                                   "circuitBreakerName":  "tournamentService",
+                                   "state":  "CLOSED",
+                                   "failureRate":  0.0,
+                                   "numberOfBufferedCalls":  6,
+                                   "numberOfSuccessfulCalls":  6,
+                                   "numberOfFailedCalls":  0,
+                                   "numberOfNotPermittedCalls":  0,
+                                   "lastHandledInstance":  "tournament-service:8091"
+                               }
+}

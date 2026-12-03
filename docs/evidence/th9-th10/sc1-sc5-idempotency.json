@@ -1,0 +1,21 @@
+﻿{
+    "idempotencyKey":  "th9-ps-idem-193343",
+    "firstCall":  {
+                      "status":  201,
+                      "idemHeader":  "CREATED",
+                      "matchId":  40,
+                      "ms":  150
+                  },
+    "secondCall":  {
+                       "status":  200,
+                       "idemHeader":  "REPLAYED",
+                       "matchId":  40,
+                       "ms":  43
+                   },
+    "thirdConflict":  {
+                          "body":  "",
+                          "status":  409
+                      },
+    "dbMatchesBefore":  20,
+    "dbMatchesAfter":  21
+}

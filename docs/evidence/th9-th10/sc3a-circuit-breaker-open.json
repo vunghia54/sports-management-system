@@ -1,0 +1,100 @@
+{
+  "callsWhileDown": [
+    {
+      "call": 1,
+      "status": 503,
+      "durationMs": 13,
+      "body": ""
+    },
+    {
+      "call": 2,
+      "status": 503,
+      "durationMs": 17,
+      "body": ""
+    },
+    {
+      "call": 3,
+      "status": 503,
+      "durationMs": 13,
+      "body": ""
+    },
+    {
+      "call": 4,
+      "status": 503,
+      "durationMs": 13,
+      "body": ""
+    },
+    {
+      "call": 5,
+      "status": 503,
+      "durationMs": 12,
+      "body": ""
+    },
+    {
+      "call": 6,
+      "status": 503,
+      "durationMs": 15,
+      "body": ""
+    }
+  ],
+  "resilienceStatusWhenOpen": {
+    "circuitBreakerName": "tournamentService",
+    "state": "OPEN",
+    "failureRate": 50.0,
+    "numberOfBufferedCalls": 6,
+    "numberOfSuccessfulCalls": 3,
+    "numberOfFailedCalls": 3,
+    "numberOfNotPermittedCalls": 4,
+    "lastHandledInstance": "tournament-service:8081"
+  },
+  "safeFallbackResponse": {
+    "consumerService": "MATCH-SERVICE",
+    "discoveryTarget": "http://tournament-service",
+    "status": "DEGRADED_FALLBACK",
+    "fallbackUsed": true,
+    "circuitBreakerState": "OPEN",
+    "cachedLastInstance": "tournament-service:8081",
+    "reason": "CircuitBreaker 'tournamentService' is OPEN (fail-fast): Tournament Service táº¡m thá»i bá» ngáº¯t máº¡ch Äá» báº£o vá» há» thá»ng"
+  },
+  "actuatorCircuitBreakerMetric": {
+    "availableTags": [
+      {
+        "tag": "application",
+        "values": [
+          "match-service"
+        ]
+      },
+      {
+        "tag": "kind",
+        "values": [
+          "ignored",
+          "successful",
+          "failed"
+        ]
+      },
+      {
+        "tag": "name",
+        "values": [
+          "tournamentService"
+        ]
+      }
+    ],
+    "baseUnit": "seconds",
+    "description": "Total number of calls which failed but the exception was ignored",
+    "measurements": [
+      {
+        "statistic": "COUNT",
+        "value": 76.0
+      },
+      {
+        "statistic": "TOTAL_TIME",
+        "value": 7.224590486
+      },
+      {
+        "statistic": "MAX",
+        "value": 3.002293629
+      }
+    ],
+    "name": "resilience4j.circuitbreaker.calls"
+  }
+}

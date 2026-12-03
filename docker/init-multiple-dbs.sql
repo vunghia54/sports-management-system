@@ -1,0 +1,8 @@
+CREATE DATABASE auth_db;
+CREATE DATABASE tournament_db;
+CREATE DATABASE team_db;
+CREATE DATABASE athlete_db;
+CREATE DATABASE match_db;
+CREATE DATABASE result_db;
+CREATE DATABASE ranking_db;
+CREATE DATABASE notification_db;

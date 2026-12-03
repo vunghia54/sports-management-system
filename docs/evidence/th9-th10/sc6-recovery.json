@@ -1,0 +1,35 @@
+﻿{
+    "readinessBothUp":  true,
+    "recoveryCalls":  [
+                          {
+                              "call":  1,
+                              "status":  200,
+                              "durationMs":  48
+                          },
+                          {
+                              "call":  2,
+                              "status":  200,
+                              "durationMs":  83
+                          },
+                          {
+                              "call":  3,
+                              "status":  200,
+                              "durationMs":  30
+                          },
+                          {
+                              "call":  4,
+                              "status":  200,
+                              "durationMs":  30
+                          }
+                      ],
+    "resilienceStatusAfterRecovery":  {
+                                          "circuitBreakerName":  "tournamentService",
+                                          "state":  "CLOSED",
+                                          "failureRate":  -1.0,
+                                          "numberOfBufferedCalls":  2,
+                                          "numberOfSuccessfulCalls":  2,
+                                          "numberOfFailedCalls":  0,
+                                          "numberOfNotPermittedCalls":  0,
+                                          "lastHandledInstance":  "tournament-service:8081"
+                                      }
+}

@@ -1,0 +1,111 @@
+﻿
+api-gateway-1    | 2026-11-28T19:34:49.855+07:00  INFO 1 --- [api-gateway] [nio-8080-exec-1] 
+[th9-sc3a-call1-193343]c.s.m.g.c.GatewayRoutingController       : Gateway routed GET 
+/api/v1/matches/discovery/tournament-instance -> match-service status=503 durationMs=8
+api-gateway-1    | 2026-11-28T19:34:49.874+07:00  INFO 1 --- [api-gateway] [nio-8080-exec-2] 
+[th9-sc3a-call2-193343]c.s.m.g.c.GatewayRoutingController       : Gateway routed GET 
+/api/v1/matches/discovery/tournament-instance -> match-service status=503 durationMs=10
+api-gateway-1    | 2026-11-28T19:34:49.888+07:00  INFO 1 --- [api-gateway] [nio-8080-exec-3] 
+[th9-sc3a-call3-193343]c.s.m.g.c.GatewayRoutingController       : Gateway routed GET 
+/api/v1/matches/discovery/tournament-instance -> match-service status=503 durationMs=6
+api-gateway-1    | 2026-11-28T19:34:49.903+07:00  INFO 1 --- [api-gateway] [nio-8080-exec-4] 
+[th9-sc3a-call4-193343]c.s.m.g.c.GatewayRoutingController       : Gateway routed GET 
+/api/v1/matches/discovery/tournament-instance -> match-service status=503 durationMs=6
+api-gateway-1    | 2026-11-28T19:34:49.916+07:00  INFO 1 --- [api-gateway] [nio-8080-exec-5] 
+[th9-sc3a-call5-193343]c.s.m.g.c.GatewayRoutingController       : Gateway routed GET 
+/api/v1/matches/discovery/tournament-instance -> match-service status=503 durationMs=6
+api-gateway-1    | 2026-11-28T19:34:49.931+07:00  INFO 1 --- [api-gateway] [nio-8080-exec-6] 
+[th9-sc3a-call6-193343]c.s.m.g.c.GatewayRoutingController       : Gateway routed GET 
+/api/v1/matches/discovery/tournament-instance -> match-service status=503 durationMs=7
+match-service-1  | 2026-11-28T19:34:49.851+07:00  WARN 1 --- [match-service] [nio-8082-exec-6] 
+[th9-sc3a-call1-193343]o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: tournament-service
+match-service-1  | 2026-11-28T19:34:49.852+07:00  WARN 1 --- [match-service] [nio-8082-exec-6] 
+[th9-sc3a-call1-193343]o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: tournament-service
+match-service-1  | 2026-11-28T19:34:49.852+07:00  WARN 1 --- [match-service] [nio-8082-exec-6] 
+[th9-sc3a-call1-193343]c.s.m.match.client.TournamentClient      : Provider http://tournament-service discovery failed 
+via Eureka/LoadBalancer: No instances available for tournament-service
+match-service-1  | 2026-11-28T19:34:49.852+07:00  WARN 1 --- [match-service] [nio-8082-exec-6] 
+[th9-sc3a-call1-193343]c.s.m.match.client.TournamentClient      : Provider http://tournament-service unavailable while 
+discovering tournament-service instance: No instances available for tournament-service
+match-service-1  | 2026-11-28T19:34:49.852+07:00  WARN 1 --- [match-service] [nio-8082-exec-6] 
+[th9-sc3a-call1-193343]c.s.m.exception.GlobalExceptionHandler   : HTTP 503 returned: Tournament Service 
+(TOURNAMENT-SERVICE) is temporarily unavailable via Service Discovery
+match-service-1  | 2026-11-28T19:34:49.854+07:00  INFO 1 --- [match-service] [nio-8082-exec-6] 
+[th9-sc3a-call1-193343]c.s.m.match.config.RequestIdFilter       : [API_TRACE] method=GET 
+uri=/api/v1/matches/discovery/tournament-instance status=503 durationMs=4
+match-service-1  | 2026-11-28T19:34:49.868+07:00  WARN 1 --- [match-service] [nio-8082-exec-7] 
+[th9-sc3a-call2-193343]o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: tournament-service
+match-service-1  | 2026-11-28T19:34:49.870+07:00  WARN 1 --- [match-service] [nio-8082-exec-7] 
+[th9-sc3a-call2-193343]o.s.c.l.core.RoundRobinLoadBalancer      : No servers available for service: tournament-service
+match-service-1  | 2026-11-28T19:34:49.871+07:00  WARN 1 --- [match-service] [nio-8082-exec-7] 
+[th9-sc3a-call2-193343]c.s.m.match.config.ResilienceConfig      : [CIRCUIT_BREAKER] tournamentService state 
+transition: State transition from CLOSED to OPEN
+match-service-1  | 2026-11-28T19:34:49.871+07:00  WARN 1 --- [match-service] [nio-8082-exec-7] 
+[th9-sc3a-call2-193343]c.s.m.match.client.TournamentClient      : Provider http://tournament-service discovery failed 
+via Eureka/LoadBalancer: No instances available for tournament-service
+match-service-1  | 2026-11-28T19:34:49.871+07:00  WARN 1 --- [match-service] [nio-8082-exec-7] 
+[th9-sc3a-call2-193343]c.s.m.match.client.TournamentClient      : Provider http://tournament-service unavailable while 
+discovering tournament-service instance: No instances available for tournament-service
+match-service-1  | 2026-11-28T19:34:49.871+07:00  WARN 1 --- [match-service] [nio-8082-exec-7] 
+[th9-sc3a-call2-193343]c.s.m.exception.GlobalExceptionHandler   : HTTP 503 returned: Tournament Service 
+(TOURNAMENT-SERVICE) is temporarily unavailable via Service Discovery
+match-service-1  | 2026-11-28T19:34:49.873+07:00  INFO 1 --- [match-service] [nio-8082-exec-7] 
+[th9-sc3a-call2-193343]c.s.m.match.config.RequestIdFilter       : [API_TRACE] method=GET 
+uri=/api/v1/matches/discovery/tournament-instance status=503 durationMs=6
+match-service-1  | 2026-11-28T19:34:49.885+07:00  WARN 1 --- [match-service] [nio-8082-exec-8] 
+[th9-sc3a-call3-193343]c.s.m.match.config.ResilienceConfig      : [CIRCUIT_BREAKER_OPEN] tournamentService rejected 
+call (fail-fast)
+match-service-1  | 2026-11-28T19:34:49.885+07:00  WARN 1 --- [match-service] [nio-8082-exec-8] 
+[th9-sc3a-call3-193343]c.s.m.match.client.TournamentClient      : [CIRCUIT_BREAKER_OPEN] Fail-fast rejected call while 
+discovering tournament-service instance: CircuitBreaker 'tournamentService' is OPEN and does not permit further calls
+match-service-1  | 2026-11-28T19:34:49.886+07:00  WARN 1 --- [match-service] [nio-8082-exec-8] 
+[th9-sc3a-call3-193343]c.s.m.exception.GlobalExceptionHandler   : HTTP 503 returned: CircuitBreaker 
+'tournamentService' is OPEN (fail-fast): Tournament Service tạm thời bị ngắt mạch để bảo vệ hệ thống
+match-service-1  | 2026-11-28T19:34:49.887+07:00  INFO 1 --- [match-service] [nio-8082-exec-8] 
+[th9-sc3a-call3-193343]c.s.m.match.config.RequestIdFilter       : [API_TRACE] method=GET 
+uri=/api/v1/matches/discovery/tournament-instance status=503 durationMs=2
+match-service-1  | 2026-11-28T19:34:49.900+07:00  WARN 1 --- [match-service] [nio-8082-exec-9] 
+[th9-sc3a-call4-193343]c.s.m.match.config.ResilienceConfig      : [CIRCUIT_BREAKER_OPEN] tournamentService rejected 
+call (fail-fast)
+match-service-1  | 2026-11-28T19:34:49.900+07:00  WARN 1 --- [match-service] [nio-8082-exec-9] 
+[th9-sc3a-call4-193343]c.s.m.match.client.TournamentClient      : [CIRCUIT_BREAKER_OPEN] Fail-fast rejected call while 
+discovering tournament-service instance: CircuitBreaker 'tournamentService' is OPEN and does not permit further calls
+match-service-1  | 2026-11-28T19:34:49.901+07:00  WARN 1 --- [match-service] [nio-8082-exec-9] 
+[th9-sc3a-call4-193343]c.s.m.exception.GlobalExceptionHandler   : HTTP 503 returned: CircuitBreaker 
+'tournamentService' is OPEN (fail-fast): Tournament Service tạm thời bị ngắt mạch để bảo vệ hệ thống
+match-service-1  | 2026-11-28T19:34:49.901+07:00  INFO 1 --- [match-service] [nio-8082-exec-9] 
+[th9-sc3a-call4-193343]c.s.m.match.config.RequestIdFilter       : [API_TRACE] method=GET 
+uri=/api/v1/matches/discovery/tournament-instance status=503 durationMs=2
+match-service-1  | 2026-11-28T19:34:49.914+07:00  WARN 1 --- [match-service] [io-8082-exec-10] 
+[th9-sc3a-call5-193343]c.s.m.match.config.ResilienceConfig      : [CIRCUIT_BREAKER_OPEN] tournamentService rejected 
+call (fail-fast)
+match-service-1  | 2026-11-28T19:34:49.914+07:00  WARN 1 --- [match-service] [io-8082-exec-10] 
+[th9-sc3a-call5-193343]c.s.m.match.client.TournamentClient      : [CIRCUIT_BREAKER_OPEN] Fail-fast rejected call while 
+discovering tournament-service instance: CircuitBreaker 'tournamentService' is OPEN and does not permit further calls
+match-service-1  | 2026-11-28T19:34:49.914+07:00  WARN 1 --- [match-service] [io-8082-exec-10] 
+[th9-sc3a-call5-193343]c.s.m.exception.GlobalExceptionHandler   : HTTP 503 returned: CircuitBreaker 
+'tournamentService' is OPEN (fail-fast): Tournament Service tạm thời bị ngắt mạch để bảo vệ hệ thống
+match-service-1  | 2026-11-28T19:34:49.915+07:00  INFO 1 --- [match-service] [io-8082-exec-10] 
+[th9-sc3a-call5-193343]c.s.m.match.config.RequestIdFilter       : [API_TRACE] method=GET 
+uri=/api/v1/matches/discovery/tournament-instance status=503 durationMs=2
+match-service-1  | 2026-11-28T19:34:49.927+07:00  WARN 1 --- [match-service] [nio-8082-exec-1] 
+[th9-sc3a-call6-193343]c.s.m.match.config.ResilienceConfig      : [CIRCUIT_BREAKER_OPEN] tournamentService rejected 
+call (fail-fast)
+match-service-1  | 2026-11-28T19:34:49.927+07:00  WARN 1 --- [match-service] [nio-8082-exec-1] 
+[th9-sc3a-call6-193343]c.s.m.match.client.TournamentClient      : [CIRCUIT_BREAKER_OPEN] Fail-fast rejected call while 
+discovering tournament-service instance: CircuitBreaker 'tournamentService' is OPEN and does not permit further calls
+match-service-1  | 2026-11-28T19:34:49.928+07:00  WARN 1 --- [match-service] [nio-8082-exec-1] 
+[th9-sc3a-call6-193343]c.s.m.exception.GlobalExceptionHandler   : HTTP 503 returned: CircuitBreaker 
+'tournamentService' is OPEN (fail-fast): Tournament Service tạm thời bị ngắt mạch để bảo vệ hệ thống
+match-service-1  | 2026-11-28T19:34:49.929+07:00  INFO 1 --- [match-service] [nio-8082-exec-1] 
+[th9-sc3a-call6-193343]c.s.m.match.config.RequestIdFilter       : [API_TRACE] method=GET 
+uri=/api/v1/matches/discovery/tournament-instance status=503 durationMs=2
+match-service-1  | 2026-11-28T19:34:49.955+07:00  WARN 1 --- [match-service] [nio-8082-exec-3] 
+[27116806-ddd9-41b5-a6e8-6a0dda416fd6]c.s.m.match.config.ResilienceConfig      : [CIRCUIT_BREAKER_OPEN] 
+tournamentService rejected call (fail-fast)
+match-service-1  | 2026-11-28T19:34:49.956+07:00  WARN 1 --- [match-service] [nio-8082-exec-3] 
+[27116806-ddd9-41b5-a6e8-6a0dda416fd6]c.s.m.match.client.TournamentClient      : [CIRCUIT_BREAKER_OPEN] Fail-fast 
+rejected call while discovering tournament-service instance: CircuitBreaker 'tournamentService' is OPEN and does not 
+permit further calls
+
+

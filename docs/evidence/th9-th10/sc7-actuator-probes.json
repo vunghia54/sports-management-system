@@ -1,0 +1,90 @@
+﻿[
+    {
+        "port":  8761,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  404
+    },
+    {
+        "port":  8080,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  404
+    },
+    {
+        "port":  8081,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  401
+    },
+    {
+        "port":  8091,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  401
+    },
+    {
+        "port":  8082,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  401
+    },
+    {
+        "port":  8083,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  403
+    },
+    {
+        "port":  8084,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  401
+    },
+    {
+        "port":  8085,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  401
+    },
+    {
+        "port":  8086,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  401
+    },
+    {
+        "port":  8087,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  401
+    },
+    {
+        "port":  8088,
+        "liveness":  200,
+        "readiness":  200,
+        "info":  200,
+        "metrics":  200,
+        "envBlocked":  401
+    }
+]

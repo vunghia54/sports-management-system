@@ -1,0 +1,66 @@
+flowchart TD
+    Client["<b>Client / Web SPA / Postman</b>"]
+
+    subgraph Entry["<b>1. Tầng Cổng Giao Tiếp & Service Registry</b>"]
+        direction LR
+        GW["<b>API-GATEWAY (:8080)</b><br/>Định tuyến lb://service-id<br/>Sinh & truyền X-Request-Id"]
+        Eureka["<b>SERVICE-REGISTRY (:8761)</b><br/>Netflix Eureka Server<br/>Heartbeat 5s • Eviction 10s"]
+        GW -.->|"Fetch Registry (3s)"| Eureka
+    end
+
+    Client ==>|"HTTP REST + Bearer JWT"| GW
+
+    subgraph Core["<b>2. Luồng Tích Hợp Microservices Qua Eureka Service ID (Không Hardcode IP/Port)</b>"]
+        Auth["<b>AUTH-SERVICE (:8083)</b><br/>Xác thực BCrypt & JWT HS256"]
+        Match["<b>MATCH-SERVICE (:8082)</b><br/>Consumer chính & Event Producer"]
+        Result["<b>RESULT-SERVICE (:8087)</b><br/>Consumer xác nhận & đồng bộ KQ"]
+
+        subgraph TourLB["<b>TOURNAMENT-SERVICE (Provider - 2 Instances)</b>"]
+            direction LR
+            Tour1["<b>Instance 1 (:8081)</b><br/>tournament-service:8081"]
+            Tour2["<b>Instance 2 (:8091)</b><br/>tournament-service:8091"]
+        end
+
+        TeamAth["<b>TEAM (:8085) & ATHLETE (:8086)</b><br/>Provider Đội tuyển & Hồ sơ VĐV"]
+        Ranking["<b>RANKING-SERVICE (:8088)</b><br/>Provider & Consumer Bảng xếp hạng"]
+    end
+
+    GW -->|"lb://auth-service"| Auth
+    GW -->|"lb://match-service"| Match
+    GW -->|"lb://result-service"| Result
+    GW -->|"lb://tournament-service"| TourLB
+
+    Match -.->|"Khám phá Service ID"| Eureka
+    Match ==>|"GET http://tournament-service (Round-Robin)"| Tour1
+    Match ==>|"GET http://tournament-service (Round-Robin)"| Tour2
+    Match -->|"GET http://team-service & athlete-service"| TeamAth
+    Result ==>|"PUT http://match-service (FINISHED)"| Match
+    Result ==>|"PUT http://ranking-service (Cập nhật BXH)"| Ranking
+
+    subgraph Async["<b>3. Tích Hợp Bất Đồng Bộ Event-Driven (AMQP)</b>"]
+        direction LR
+        RMQ[["<b>RabbitMQ Broker (:5672 / :15672)</b><br/>Exchange: sports.exchange (match.finished)<br/>Queue: sports.notification.queue (Volume: rabbitmq_data)"]]
+        Notif["<b>NOTIFICATION-SERVICE (:8084)</b><br/>Async Consumer (Idempotent theo matchId)"]
+        RMQ ==>|"Tiêu thụ sự kiện"| Notif
+    end
+
+    Match ==>|"Publish MatchFinishedEvent (AFTER_COMMIT)"| RMQ
+
+    subgraph DBs["<b>4. Tầng Cơ Sở Dữ Liệu Cô Lập Database-per-Service (PostgreSQL 17 • Volume: postgres_data)</b>"]
+        direction LR
+        D1[("auth_db<br/>(auth_user)")]
+        D2[("tournament_db<br/>(tournament_user - chung 2 instance)")]
+        D3[("team_db & athlete_db<br/>(team_user / athlete_user)")]
+        D4[("match_db<br/>(match_user)")]
+        D5[("result_db & ranking_db<br/>(result_user / ranking_user)")]
+        D6[("notification_db<br/>(notification_user)")]
+    end
+
+    Auth --- D1
+    Tour1 --- D2
+    Tour2 --- D2
+    TeamAth --- D3
+    Match --- D4
+    Result --- D5
+    Ranking --- D5
+    Notif --- D6
